@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
     
     XJDF Schema @@version@@ (@@buildTime@@)
@@ -17,15 +17,27 @@
 -->
 <xs:schema targetNamespace="http://www.CIP4.org/JDFSchema_2_0" xmlns="http://www.CIP4.org/JDFSchema_2_0" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" version="@@version@@">
 	<xs:simpleType name="language">
+		<xs:annotation>
+			<xs:documentation>Represents a language and country code (for example, en-US) for a natural language. Values SHALL conform to [RFC3066].</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:string"/>
 	</xs:simpleType>
 	<xs:simpleType name="languages">
+		<xs:annotation>
+			<xs:documentation>A list of language values. xsd:float The list SHALL contain six values representing the sequence &amp;quot;a b c d Tx Ty&amp;quot;.</xs:documentation>
+		</xs:annotation>
 		<xs:list itemType="language"/>
 	</xs:simpleType>
 	<xs:simpleType name="PDFPath">
+		<xs:annotation>
+			<xs:documentation>PDFPath values SHALL be passed as a single string. Note: This mapping ensures that an XML to JSON parser need not be aware of PDF syntax.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:string"/>
 	</xs:simpleType>
 	<xs:simpleType name="PrintQuality">
+		<xs:annotation>
+			<xs:documentation>The value of PrintCondition/@PrintQuality. Modification note: The parent element of @PrintQuality was altered from InterpretingParams to PrintCondition in XJDF 2.1.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="High"/>
 			<xs:enumeration value="Normal"/>
@@ -33,70 +45,118 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="rectangle">
+		<xs:annotation>
+			<xs:documentation>The length of the array SHALL be 4. array of float</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="FloatList">
 			<xs:length value="4"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="IntegerRange">
+		<xs:annotation>
+			<xs:documentation>The length of the array SHALL be 2. The length of the array SHALL be 3.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="IntegerList">
 			<xs:length value="2"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="IntegerList">
+		<xs:annotation>
+			<xs:documentation>A list of integer values.</xs:documentation>
+		</xs:annotation>
 		<xs:list itemType="xs:int"/>
 	</xs:simpleType>
 	<xs:simpleType name="FloatList">
+		<xs:annotation>
+			<xs:documentation>A list of float values. Represents arbitrary hex-encoded binary data.</xs:documentation>
+		</xs:annotation>
 		<xs:list itemType="xs:float"/>
 	</xs:simpleType>
 	<xs:simpleType name="shape">
+		<xs:annotation>
+			<xs:documentation>The list SHALL contain three positive non-zero values representing the sequence &amp;quot;width height depth&amp;quot; that are the same as &amp;quot;x y z&amp;quot;.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="FloatList">
 			<xs:length value="3"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="URL">
+		<xs:annotation>
+			<xs:documentation>Values of type URL represent a Uniform Resource Locator, as defined in [RFC3986]. Note: The URL data type is represented as an Internationalized Resource Identifier (IRI) as defined in [RFC3987].</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:anyURI"/>
 	</xs:simpleType>
 	<xs:simpleType name="XPath">
+		<xs:annotation>
+			<xs:documentation>â€¢ Media/@MediaType The document utilizes [XPath] notation when it is required to define the particular context for an item. It is particularly useful when there is a conditional term relating to the context, e.g.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:string"/>
 	</xs:simpleType>
 	<xs:simpleType name="regExp">
+		<xs:annotation>
+			<xs:documentation>Regular expression as defined by [XMLSchema]. The list SHALL contain three values representing the sequence &amp;quot;r g b&amp;quot;.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:string"/>
 	</xs:simpleType>
 	<xs:simpleType name="XYPair">
+		<xs:annotation>
+			<xs:documentation>The length of the array SHALL be 2. string</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="FloatList">
 			<xs:length value="2"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="matrix">
+		<xs:annotation>
+			<xs:documentation>The length of the array SHALL be 6. The restriction for NMTOKEN values are identical in JSON and XML.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="FloatList">
 			<xs:length value="6"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="LabColor">
+		<xs:annotation>
+			<xs:documentation>The length of the array SHALL be 3. array of string</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="FloatList">
 			<xs:length value="3"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="CMYKColor">
+		<xs:annotation>
+			<xs:documentation>The length of the array SHALL be 4. The values SHALL be in the range [0.0 ...</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="FloatList">
 			<xs:length value="4"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Percentage">
+		<xs:annotation>
+			<xs:documentation>Restriction of Float; range: 0-100</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:float">
 			<xs:minInclusive value="0"/>
 			<xs:maxInclusive value="100"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="PositiveFloat">
+		<xs:annotation>
+			<xs:documentation>Restriction of Float; minimum: 0</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:float">
 			<xs:minInclusive value="0"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="TransferFunction">
+		<xs:annotation>
+			<xs:documentation>Values of type TransferFunction are functions that have a one-dimensional input and output. In XJDF, they are encoded as a simple kind of sampled functions and used to describe transfer curves of image transfer processes from one medium</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="FloatList"/>
 	</xs:simpleType>
 	<xs:simpleType name="Version">
+		<xs:annotation>
+			<xs:documentation>Version identifier (e.g., the language version of a catalog). See also Part/ @PartVersion.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="2.0"/>
 			<xs:enumeration value="2.1"/>
@@ -105,16 +165,25 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="sRGBColor">
+		<xs:annotation>
+			<xs:documentation>Restriction of FloatList; length: 3</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="FloatList">
 			<xs:length value="3"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="FoldCatalog">
+		<xs:annotation>
+			<xs:documentation>FoldCatalog - DATA TY P E</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:pattern value="F[0-9]+-([0-9]+|X)"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="MediaType">
+		<xs:annotation>
+			<xs:documentation>MediaType specifies the general type of media to be used.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Blanket"/>
 			<xs:enumeration value="CorrugatedBoard"/>
@@ -140,6 +209,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Activation">
+		<xs:annotation>
+			<xs:documentation>Activation SHALL specify the activation of a QueueEntry. Note: The values in the following table are ordered from least active to most active.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Informative"/>
 			<xs:enumeration value="Held"/>
@@ -149,6 +221,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="BundleType">
+		<xs:annotation>
+			<xs:documentation>BundleType specifies the type of items that are bundled.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="BoundSet"/>
 			<xs:enumeration value="Box"/>
@@ -166,12 +241,18 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Side">
+		<xs:annotation>
+			<xs:documentation>The media is placed so that it is guided on the right.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Back"/>
 			<xs:enumeration value="Front"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="NodeStatus">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Aborted, Cleanup, Completed, InProgress, Setup, Stopped, Suspended, Waiting</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Aborted"/>
 			<xs:enumeration value="Cleanup"/>
@@ -184,12 +265,18 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumChannelMode">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: FireAndForget, Reliable</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="FireAndForget"/>
 			<xs:enumeration value="Reliable"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Scope">
+		<xs:annotation>
+			<xs:documentation>Scope specifies the availability of resources and amounts in a Device.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Allowed"/>
 			<xs:enumeration value="Device"/>
@@ -199,6 +286,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumGangPolicy">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Gang, GangAndForce, NoGang</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Gang"/>
 			<xs:enumeration value="GangAndForce"/>
@@ -206,6 +296,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Edge">
+		<xs:annotation>
+			<xs:documentation>Edge specifies the edge of an object.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Bottom"/>
 			<xs:enumeration value="Left"/>
@@ -214,6 +307,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Face">
+		<xs:annotation>
+			<xs:documentation>Face specifies the location on a three dimensional object, e.g. Component.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Back"/>
 			<xs:enumeration value="Bottom"/>
@@ -224,6 +320,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumGlue">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: ColdGlue, Hotmelt, PUR</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="ColdGlue"/>
 			<xs:enumeration value="Hotmelt"/>
@@ -231,6 +330,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="TightBacking">
+		<xs:annotation>
+			<xs:documentation>TightBacking specifies the required geometry for the back of a book block. Note: This table is not ordered alphabetically - it is ordered by the pressure required, lowest first.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Round"/>
 			<xs:enumeration value="RoundBacked"/>
@@ -239,6 +341,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="LooseBindMaterial">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Steel, ColorCoatedSteel, Plastic</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Steel"/>
 			<xs:enumeration value="ColorCoatedSteel"/>
@@ -246,6 +351,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumEmbossDirection">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Both, Depressed, Flat, Raised</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Both"/>
 			<xs:enumeration value="Depressed"/>
@@ -254,6 +362,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Sides">
+		<xs:annotation>
+			<xs:documentation>Sides specifies the sides of the product that SHALL be imaged.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="OneSided"/>
 			<xs:enumeration value="OneSidedBack"/>
@@ -262,6 +373,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="MediaDirection">
+		<xs:annotation>
+			<xs:documentation>MediaDirection specifies a preferred orientation of a characteristic of Media such as grain or flute.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Any"/>
 			<xs:enumeration value="SameDirection"/>
@@ -270,6 +384,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumOpacity">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Opaque, Translucent, Transparent</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Opaque"/>
 			<xs:enumeration value="Translucent"/>
@@ -277,6 +394,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumPreflightAction">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Abort, Continue, Repair</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Abort"/>
 			<xs:enumeration value="Continue"/>
@@ -284,6 +404,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumDeviceAxis">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: None, FeedDirection, MediaWidth, Both</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="None"/>
 			<xs:enumeration value="FeedDirection"/>
@@ -292,24 +415,36 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Polarity">
+		<xs:annotation>
+			<xs:documentation>Polarity specifies whether a given image SHALL be color inverted.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Negative"/>
 			<xs:enumeration value="Positive"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumAutomation">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Dynamic, Static</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Dynamic"/>
 			<xs:enumeration value="Static"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="PositionPolicy">
+		<xs:annotation>
+			<xs:documentation>PositionPolicy specifies the level of freedom when applying placement or positioning values.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Exact"/>
 			<xs:enumeration value="Free"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumDrying">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Heatset, IR, Off, On, UV</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Heatset"/>
 			<xs:enumeration value="IR"/>
@@ -319,12 +454,18 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="FeedSheetLay">
+		<xs:annotation>
+			<xs:documentation>FeedSheetLay specifies the reference edge of media relative to its direction of travel through a Device. SheetLay SHALL be specified in the Device coordinate system and therefore applies to the media after any rotation specified in Resource/ @Orientation or Resource/@Transformation has been applied.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Leading"/>
 			<xs:enumeration value="Trailing"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="SheetLay">
+		<xs:annotation>
+			<xs:documentation>SheetLay specifies the reference edge where media or components are placed in a Device. SheetLay SHALL be specified in the Device coordinate system and therefore applies to the media or component after any rotation specified in Resource/ @Orientation or Resource/@Transformation has been applied.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Center"/>
 			<xs:enumeration value="Left"/>
@@ -332,6 +473,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="RenderingIntent">
+		<xs:annotation>
+			<xs:documentation>RenderingIntent specifies the rendering intent that SHALL be applied when rendering the selected object. Values are defined in [ICC.1].</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="AbsoluteColorimetric"/>
 			<xs:enumeration value="ColorSpaceDependent"/>
@@ -341,6 +485,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumIncludeResources">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: IncludeNever, IncludeOncePerDoc, IncludeOncePerPage</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="IncludeNever"/>
 			<xs:enumeration value="IncludeOncePerDoc"/>
@@ -348,6 +495,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="ISOPaperSubstrate">
+		<xs:annotation>
+			<xs:documentation>ISOPaperSubstrate specifies a print substrate according to either [ISO12647-2:2023], [ISO12647-3:2013] or [ISO12647-4:2014].</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="PS1"/>
 			<xs:enumeration value="PS2"/>
@@ -366,6 +516,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EmbossType">
+		<xs:annotation>
+			<xs:documentation>EmbossType specifies the type of embossing required.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="BlindEmbossing"/>
 			<xs:enumeration value="Braille"/>
@@ -375,6 +528,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumFitPolicy">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: NoRepeat, RepeatToFill, RepeatUnclipped, StretchToFit, UndistortedScaleToFit</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="NoRepeat"/>
 			<xs:enumeration value="RepeatToFill"/>
@@ -384,6 +540,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumFeedQuality">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: NotActive, Check, Waste, StopNoWaste, StopWaste</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="NotActive"/>
 			<xs:enumeration value="Check"/>
@@ -393,12 +552,18 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="EnumTopBottom">
+		<xs:annotation>
+			<xs:documentation>Restriction of NMTOKEN; allowed values: Top, Bottom</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Top"/>
 			<xs:enumeration value="Bottom"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Anchor">
+		<xs:annotation>
+			<xs:documentation>Anchor specifies the nine anchor points of a rectangle.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="BottomCenter"/>
 			<xs:enumeration value="BottomLeft"/>
@@ -412,6 +577,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="NamedColor">
+		<xs:annotation>
+			<xs:documentation>NamedColor specifies a Machine readable definition of a color. For a list of allowed values see [Color Names].</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:string">
 			<xs:pattern value="([Aa][Ll][Ii][Cc][Ee][Bb][Ll][Uu][Ee])"/>
 			<xs:pattern value="([Aa][Nn][Tt][Ii][Qq][Uu][Ee][Ww][Hh][Ii][Tt][Ee])"/>
@@ -563,6 +731,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Orientation">
+		<xs:annotation>
+			<xs:documentation>back lit viewing.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Rotate0"/>
 			<xs:enumeration value="Rotate90"/>
@@ -575,6 +746,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="WorkStyle">
+		<xs:annotation>
+			<xs:documentation>WorkStyle specifies the style of working in a sheet fed press. It is defined in the press coordinate system, where the sheet moves parallel to the Y axis.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Perfecting"/>
 			<xs:enumeration value="Simplex"/>
@@ -584,6 +758,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Coating">
+		<xs:annotation>
+			<xs:documentation>Coating specifies the coating of a substrate.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Coated"/>
 			<xs:enumeration value="Gloss"/>
@@ -593,6 +770,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="SourceObjects">
+		<xs:annotation>
+			<xs:documentation>SourceObjects specifies the class of a graphical object. Multiple tokens specify that the action that is filtered by SourceObjects applies to all of the listed classes.</xs:documentation>
+		</xs:annotation>
 		<xs:list>
 			<xs:simpleType>
 				<xs:restriction base="xs:NMTOKEN">
@@ -606,21 +786,33 @@
 		</xs:list>
 	</xs:simpleType>
 	<xs:simpleType name="textElement">
+		<xs:annotation>
+			<xs:documentation>String value</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:string"/>
 	</xs:simpleType>
 	<xs:simpleType name="Score">
+		<xs:annotation>
+			<xs:documentation>Describes where and how to score the cover. The sequence of Score elements SHALL specify the sequence in which the tool is applied.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:int">
 			<xs:minInclusive value="0"/>
 			<xs:maxInclusive value="100"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Use">
+		<xs:annotation>
+			<xs:documentation>Individual Devices will never implement the entire XJDF specification. Meaningful communication between a Controller and a Device is only possible if the Controller is aware of the limitations of the Device.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:float">
 			<xs:minInclusive value="0.0"/>
 			<xs:maxInclusive value="1.0"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="Severity">
+		<xs:annotation>
+			<xs:documentation>Severity specifies the severity of an error. Note: This table is not ordered alphabetically - it is ordered by increasing level of severity.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Event"/>
 			<xs:enumeration value="Information"/>
@@ -630,6 +822,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="DeviceCondition">
+		<xs:annotation>
+			<xs:documentation>New in XJDF 2.3 DeviceCondition specifies the general condition of a Device.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="OK"/>
 			<xs:enumeration value="NeedsAttention"/>
@@ -638,6 +833,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="DeviceStatus">
+		<xs:annotation>
+			<xs:documentation>DeviceStatus specifies the state of a Device.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Cleanup"/>
 			<xs:enumeration value="Idle"/>
@@ -649,12 +847,18 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="UpdateGranularity">
+		<xs:annotation>
+			<xs:documentation>UpdateGranularity specifies which QueueEntry items in a Queue SHALL be included in any action.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="All"/>
 			<xs:enumeration value="ChangesOnly"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="StapleShape">
+		<xs:annotation>
+			<xs:documentation>StapleShape specifies the required shape of the finished staple used for Stitching.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="Butted"/>
 			<xs:enumeration value="ClinchOut"/>
@@ -664,6 +868,9 @@
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="SpreadType">
+		<xs:annotation>
+			<xs:documentation>New in XJDF 2.1 SpreadType specifies how individual pages in a PDF SHALL be treated for use in an imposition.</xs:documentation>
+		</xs:annotation>
 		<xs:restriction base="xs:NMTOKEN">
 			<xs:enumeration value="SinglePage"/>
 			<xs:enumeration value="Spread"/>
@@ -705,6 +912,9 @@
 	</xs:element>
 	<xs:element abstract="true" name="SpecificResource" type="SpecificResource"/>
 	<xs:complexType abstract="true" name="SpecificResource">
+		<xs:annotation>
+			<xs:documentation>Complex type allowing extensible attributes</xs:documentation>
+		</xs:annotation>
 		<xs:anyAttribute namespace="##other" processContents="lax"/>
 	</xs:complexType>
 	<xs:element name="Intent">
@@ -721,6 +931,9 @@
 	</xs:element>
 	<xs:element abstract="true" name="ProductIntent" type="ProductIntent"/>
 	<xs:complexType abstract="true" name="ProductIntent">
+		<xs:annotation>
+			<xs:documentation>Complex type allowing extensible elements and attributes</xs:documentation>
+		</xs:annotation>
 		<xs:sequence>
 			<xs:any maxOccurs="unbounded" minOccurs="0" namespace="##other" processContents="lax"/>
 		</xs:sequence>
@@ -846,6 +1059,9 @@
 	</xs:element>
 	<xs:element name="CustomerInfo" substitutionGroup="SpecificResource" type="CustomerInfo"/>
 	<xs:complexType name="CustomerInfo">
+		<xs:annotation>
+			<xs:documentation>element Each Crease element defines one crease line.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="CustomerID" type="xs:NMTOKEN" use="optional"/>
@@ -857,6 +1073,9 @@
 	</xs:complexType>
 	<xs:element name="NodeInfo" substitutionGroup="SpecificResource" type="NodeInfo"/>
 	<xs:complexType name="NodeInfo">
+		<xs:annotation>
+			<xs:documentation>NodeInfo contains information about planned scheduling and the status of individual Worksteps. It allows MIS to plan, schedule and invoice jobs or Worksteps.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1072,6 +1291,9 @@
 	</xs:element>
 	<xs:element abstract="true" name="Message" type="Message"/>
 	<xs:complexType abstract="true" name="Message">
+		<xs:annotation>
+			<xs:documentation>The following table describes the contents of a message. A message is an abstract data type.</xs:documentation>
+		</xs:annotation>
 		<xs:sequence>
 			<xs:element maxOccurs="1" minOccurs="1" ref="Header"/>
 			<xs:any maxOccurs="unbounded" minOccurs="0" namespace="##other" processContents="lax"/>
@@ -1095,6 +1317,9 @@
 	</xs:element>
 	<xs:element abstract="true" name="Command" substitutionGroup="Message" type="Command"/>
 	<xs:complexType abstract="true" name="Command">
+		<xs:annotation>
+			<xs:documentation>A Command is syntactically equivalent to a Query, but rather than simply retrieving information, it is an abstract message that causes a state change in the receiver. For details of XJMF handshaking, see Section 9.6 XJMF Handshaking.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Message">
             </xs:extension>
@@ -1102,6 +1327,9 @@
 	</xs:complexType>
 	<xs:element abstract="true" name="Query" substitutionGroup="Message" type="Query"/>
 	<xs:complexType abstract="true" name="Query">
+		<xs:annotation>
+			<xs:documentation>A Query is an abstract message that retrieves information from a receiver without changing the state of that receiver. For details of XJMF handshaking, see Section 9.6 XJMF Handshaking.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Message">
 				<xs:sequence>
@@ -1112,6 +1340,9 @@
 	</xs:complexType>
 	<xs:element abstract="true" name="Response" substitutionGroup="Message" type="Response"/>
 	<xs:complexType abstract="true" name="Response">
+		<xs:annotation>
+			<xs:documentation>A Response is a message that a receiver SHALL synchronously send to a sender as a response to a message. For details of XJMF handshaking, see Section 9.6 XJMF Handshaking.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Message">
 				<xs:sequence>
@@ -1123,6 +1354,9 @@
 	</xs:complexType>
 	<xs:element abstract="true" name="Signal" substitutionGroup="Message" type="Signal"/>
 	<xs:complexType abstract="true" name="Signal">
+		<xs:annotation>
+			<xs:documentation>XJMF signal messages that were subscribed with Subscription/@ChannelMode=&amp;quot;FireAndForget&amp;quot; SHALL NOT be resent in case they were not successfully delivered to the signal subscriber. In case of success, the subscriber SHALL send an http response with an empty body.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Message">
 				<xs:attribute name="ChannelMode" type="EnumChannelMode" use="optional"/>
@@ -1450,6 +1684,9 @@
 		</xs:complexType>
 	</xs:element>
 	<xs:complexType abstract="true" name="Audit">
+		<xs:annotation>
+			<xs:documentation>Audit information might be used by MIS for operations such as evaluation or invoicing. AuditPool entries are ordered chronologically, with the last entry in the AuditPool representing the newest.</xs:documentation>
+		</xs:annotation>
 		<xs:sequence>
 			<xs:element maxOccurs="1" minOccurs="1" ref="Header"/>
 			<xs:any maxOccurs="unbounded" minOccurs="0" namespace="##other" processContents="lax"/>
@@ -1465,6 +1702,9 @@
 	</xs:element>
 	<xs:element name="BlockPreparationParams" substitutionGroup="SpecificResource" type="BlockPreparationParams"/>
 	<xs:complexType name="BlockPreparationParams">
+		<xs:annotation>
+			<xs:documentation>BlockPreparationParams describes the settings of a BlockPreparation process. Resource Properties Intent Pairing: BindingIntent Input of Processes: BlockPreparation</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1478,6 +1718,9 @@
 	</xs:complexType>
 	<xs:element name="BoxPackingParams" substitutionGroup="SpecificResource" type="BoxPackingParams"/>
 	<xs:complexType name="BoxPackingParams">
+		<xs:annotation>
+			<xs:documentation>BoxPackingParams defines the parameters for packing a box of components. Details of the box used for BoxPacking can be found in the Component (Box) resource that is also an input of the BoxPacking process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="BoxType" use="required">
@@ -1506,6 +1749,9 @@
 	</xs:complexType>
 	<xs:element name="Bundle" substitutionGroup="SpecificResource" type="Bundle"/>
 	<xs:complexType name="Bundle">
+		<xs:annotation>
+			<xs:documentation>Bundles are used to describe various kinds of sets of packing units such as boxes, cartons and pallets. The coordinate system of a Bundle is defined by the orientation of the first, i.e.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1532,6 +1778,9 @@
 	</xs:element>
 	<xs:element name="CaseMakingParams" substitutionGroup="SpecificResource" type="CaseMakingParams"/>
 	<xs:complexType name="CaseMakingParams">
+		<xs:annotation>
+			<xs:documentation>CaseMakingParams describes the settings of a CaseMaking process for hardcover binding. Resource Properties Intent Pairing: Input of Processes: BindingIntent</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1550,6 +1799,9 @@
 	</xs:complexType>
 	<xs:element name="CasingInParams" substitutionGroup="SpecificResource" type="CasingInParams"/>
 	<xs:complexType name="CasingInParams">
+		<xs:annotation>
+			<xs:documentation>Parameters and coordinate system for CasingIn. CasingInParams describes the settings of a CasingIn process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1603,6 +1855,9 @@
 	</xs:element>
 	<xs:element name="CoverApplicationParams" substitutionGroup="SpecificResource" type="CoverApplicationParams"/>
 	<xs:complexType name="CoverApplicationParams">
+		<xs:annotation>
+			<xs:documentation>CoverApplicationParams define the parameters for applying a cover to a book block. Resource Properties Intent Pairing: BindingIntent Input of Processes: CoverApplication</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1614,6 +1869,9 @@
 	</xs:complexType>
 	<xs:element name="CreasingParams" substitutionGroup="SpecificResource" type="CreasingParams"/>
 	<xs:complexType name="CreasingParams">
+		<xs:annotation>
+			<xs:documentation>Resource Properties CreasingParams define the parameters for creasing or grooving a sheet.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1632,6 +1890,9 @@
 	</xs:element>
 	<xs:element name="CuttingParams" substitutionGroup="SpecificResource" type="CuttingParams"/>
 	<xs:complexType name="CuttingParams">
+		<xs:annotation>
+			<xs:documentation>CuttingParams describes the parameters of a Cutting process that uses either Cut elements or CutBlock elements as input. If CuttingParams is partitioned by @BlockName, then @BlockName SHALL specify the input CutBlock.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1647,6 +1908,9 @@
 	</xs:complexType>
 	<xs:element name="DevelopingParams" substitutionGroup="SpecificResource" type="DevelopingParams"/>
 	<xs:complexType name="DevelopingParams">
+		<xs:annotation>
+			<xs:documentation>DevelopingParams specifies information about the chemical and physical properties of the developing and fixing process for film and plates. Includes details of preheating, post-baking and post-exposure.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="PostBakeTemp" type="xs:float" use="optional"/>
@@ -1659,6 +1923,9 @@
 	</xs:complexType>
 	<xs:element name="Device" substitutionGroup="SpecificResource" type="Device"/>
 	<xs:complexType name="Device">
+		<xs:annotation>
+			<xs:documentation>CIP4 supports many Device classes. The following values SHOULD be used when filling Device/@DeviceClass.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1767,6 +2034,9 @@
 	</xs:element>
 	<xs:element name="EmbossingParams" substitutionGroup="SpecificResource" type="EmbossingParams"/>
 	<xs:complexType name="EmbossingParams">
+		<xs:annotation>
+			<xs:documentation>EmbossingParams contains attributes and elements used in executing the Embossing process. Embossing can also be used to model a foil stamping process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1778,6 +2048,9 @@
 	</xs:complexType>
 	<xs:element name="EndSheetGluingParams" substitutionGroup="SpecificResource" type="EndSheetGluingParams"/>
 	<xs:complexType name="EndSheetGluingParams">
+		<xs:annotation>
+			<xs:documentation>EndSheetGluingParams describes the attributes and elements used in executing the EndSheetGluing process. EndSheetGluingParams SHOULD be partitioned by @Side.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1859,6 +2132,9 @@
 	</xs:element>
 	<xs:element name="GluingParams" substitutionGroup="SpecificResource" type="GluingParams"/>
 	<xs:complexType name="GluingParams">
+		<xs:annotation>
+			<xs:documentation>GluingParams define the parameters for applying a generic line of glue to a component. Resource Properties Intent Pairing: Input of Processes: BindingIntent</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1899,6 +2175,9 @@
 	</xs:element>
 	<xs:element name="HeadBandApplicationParams" substitutionGroup="SpecificResource" type="HeadBandApplicationParams"/>
 	<xs:complexType name="HeadBandApplicationParams">
+		<xs:annotation>
+			<xs:documentation>DR Definition of one or more Glue line applications.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -1977,6 +2256,9 @@
 	</xs:element>
 	<xs:element name="InsertingParams" substitutionGroup="SpecificResource" type="InsertingParams"/>
 	<xs:complexType name="InsertingParams">
+		<xs:annotation>
+			<xs:documentation>InsertingParams specifies the parameters for the Inserting process. Table 6.88 Location of Inserts shows the various components involved in an inserting process, and how they interact.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2006,6 +2288,9 @@
 	</xs:complexType>
 	<xs:element name="InterpretingParams" substitutionGroup="SpecificResource" type="InterpretingParams"/>
 	<xs:complexType name="InterpretingParams">
+		<xs:annotation>
+			<xs:documentation>InterpretingParams contains the parameters needed to interpret PDL pages. InterpretingParams itself is a generic resource that contains attributes that are relevant to all PDLs.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2035,6 +2320,9 @@
 	</xs:element>
 	<xs:element name="JacketingParams" substitutionGroup="SpecificResource" type="JacketingParams"/>
 	<xs:complexType name="JacketingParams">
+		<xs:annotation>
+			<xs:documentation>Description of the setup of the jacketing machinery. Jacket height and width (1 and 4 in the Figure 6-24: Setup of the jacketing machinery) are specified within the Component that describes the jacket.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="FoldingDistance" type="xs:float" use="optional"/>
@@ -2051,6 +2339,9 @@
 	</xs:element>
 	<xs:element name="LabelingParams" substitutionGroup="SpecificResource" type="LabelingParams"/>
 	<xs:complexType name="LabelingParams">
+		<xs:annotation>
+			<xs:documentation>LabelingParams defines the details of the Labeling process. Resource Properties Input of Processes: Labeling</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2064,6 +2355,9 @@
 	</xs:complexType>
 	<xs:element name="LaminatingParams" substitutionGroup="SpecificResource" type="LaminatingParams"/>
 	<xs:complexType name="LaminatingParams">
+		<xs:annotation>
+			<xs:documentation>LaminatingParams specifies the parameters needed for laminating. Resource Properties Intent Pairing: LaminatingIntent</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="GapList" type="FloatList" use="optional"/>
@@ -2163,6 +2457,9 @@
 	</xs:element>
 	<xs:element name="Pallet" substitutionGroup="SpecificResource" type="Pallet"/>
 	<xs:complexType name="Pallet">
+		<xs:annotation>
+			<xs:documentation>The following table defines a list of values that are valid for indicating the intended type of pallet to be used.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2175,6 +2472,9 @@
 	</xs:complexType>
 	<xs:element name="PalletizingParams" substitutionGroup="SpecificResource" type="PalletizingParams"/>
 	<xs:complexType name="PalletizingParams">
+		<xs:annotation>
+			<xs:documentation>Specific parameters to set up the machinery. P O S T PR E S S P R O C E S S E S</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="LayerAmount" type="IntegerList" use="optional"/>
@@ -2266,6 +2566,9 @@
 	</xs:element>
 	<xs:element name="PerforatingParams" substitutionGroup="SpecificResource" type="PerforatingParams"/>
 	<xs:complexType name="PerforatingParams">
+		<xs:annotation>
+			<xs:documentation>PerforatingParams define the parameters for perforating a sheet. Resource Properties Intent Pairing: FoldingIntent Input of Processes: Perforating</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2320,6 +2623,9 @@
 	</xs:element>
 	<xs:element name="ProofItem" type="ProofItem"/>
 	<xs:complexType name="ProofItem">
+		<xs:annotation>
+			<xs:documentation>Identifier of the ProofItem. This field SHALL be specified if delivery of a proof is specified in DeliveryParams.</xs:documentation>
+		</xs:annotation>
 		<xs:sequence>
 			<xs:element maxOccurs="1" minOccurs="0" ref="FileSpec"/>
 		</xs:sequence>
@@ -2387,6 +2693,9 @@
 	</xs:element>
 	<xs:element name="ShapeCuttingParams" substitutionGroup="SpecificResource" type="ShapeCuttingParams"/>
 	<xs:complexType name="ShapeCuttingParams">
+		<xs:annotation>
+			<xs:documentation>ShapeCuttingParams defines the details of the ShapeCutting process. Resource Properties Intent Pairing: ShapeCuttingIntent</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2409,6 +2718,9 @@
 	</xs:complexType>
 	<xs:element name="ShrinkingParams" substitutionGroup="SpecificResource" type="ShrinkingParams"/>
 	<xs:complexType name="ShrinkingParams">
+		<xs:annotation>
+			<xs:documentation>ShrinkingParams provides the parameters for the Shrinking process in shrink wrapping. Resource Properties Input of Processes: Shrinking</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="ShrinkingMethod" use="optional">
@@ -2455,6 +2767,9 @@
 	</xs:element>
 	<xs:element name="SpinePreparationParams" substitutionGroup="SpecificResource" type="SpinePreparationParams"/>
 	<xs:complexType name="SpinePreparationParams">
+		<xs:annotation>
+			<xs:documentation>SpinePreparationParams describes the preparation of the spine of book blocks for hard and softcover book production (e.g., milling and notching). Resource Properties Intent Pairing: BindingIntent Input of Processes: SpinePreparation</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="MillingDepth" type="xs:float" use="optional"/>
@@ -2469,6 +2784,9 @@
 	</xs:complexType>
 	<xs:element name="SpineTapingParams" substitutionGroup="SpecificResource" type="SpineTapingParams"/>
 	<xs:complexType name="SpineTapingParams">
+		<xs:annotation>
+			<xs:documentation>SpineTapingParams define the parameters for taping a strip tape or kraft paper to the spine of a book block. Resource Properties Intent Pairing: BindingIntent Input of Processes: SpineTaping</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2483,6 +2801,9 @@
 	</xs:complexType>
 	<xs:element name="StackingParams" substitutionGroup="SpecificResource" type="StackingParams"/>
 	<xs:complexType name="StackingParams">
+		<xs:annotation>
+			<xs:documentation>Settings for the Stacking process. Resource Properties Input of Processes: Stacking</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2517,6 +2838,9 @@
 	</xs:complexType>
 	<xs:element name="StrappingParams" substitutionGroup="SpecificResource" type="StrappingParams"/>
 	<xs:complexType name="StrappingParams">
+		<xs:annotation>
+			<xs:documentation>StrappingParams defines the details of Strapping.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="StrappingType" use="required">
@@ -2549,6 +2873,9 @@
 	</xs:element>
 	<xs:element name="ThreadSealingParams" substitutionGroup="SpecificResource" type="ThreadSealingParams"/>
 	<xs:complexType name="ThreadSealingParams">
+		<xs:annotation>
+			<xs:documentation>ThreadSealingParams provides the parameters for the ThreadSealing process. Resource Properties Intent Pairing: BindingIntent Input of Processes: ThreadSealing</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="BlindStitch" type="xs:boolean" use="optional"/>
@@ -2560,6 +2887,9 @@
 	</xs:complexType>
 	<xs:element name="Tool" substitutionGroup="SpecificResource" type="Tool"/>
 	<xs:complexType name="Tool">
+		<xs:annotation>
+			<xs:documentation>A Tool defines a generic tool that can be customized for a given job (e.g., an embossing stamp) or an auxiliary Device such as a fork lift. See also Device for description of the primary Device that executes a process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2572,6 +2902,9 @@
 	</xs:complexType>
 	<xs:element name="VarnishingParams" substitutionGroup="SpecificResource" type="VarnishingParams"/>
 	<xs:complexType name="VarnishingParams">
+		<xs:annotation>
+			<xs:documentation>VarnishingParams provides the parameters of a Varnishing process. VarnishingParams can specify a variety of methods to apply varnish, as detailed in Table 6.182 Combinations of ModuleType, VarnishArea and VarnishMethod.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="ModuleID" type="xs:NMTOKEN" use="optional"/>
@@ -2605,6 +2938,9 @@
 	</xs:complexType>
 	<xs:element name="VerificationParams" substitutionGroup="SpecificResource" type="VerificationParams"/>
 	<xs:complexType name="VerificationParams">
+		<xs:annotation>
+			<xs:documentation>VerificationParams provides the parameters of a Verification process. Resource Properties Input of Processes: Verification</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2616,6 +2952,9 @@
 	</xs:complexType>
 	<xs:element name="VerificationResult" substitutionGroup="SpecificResource" type="VerificationResult"/>
 	<xs:complexType name="VerificationResult">
+		<xs:annotation>
+			<xs:documentation>resources to be verified.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2629,6 +2968,9 @@
 	</xs:complexType>
 	<xs:element name="WrappingParams" substitutionGroup="SpecificResource" type="WrappingParams"/>
 	<xs:complexType name="WrappingParams">
+		<xs:annotation>
+			<xs:documentation>WrappingParams defines the details of Wrapping. Details of the material used for Wrapping can be found in either the MiscConsumable(Wrapper) or Component(Wrapper) resources that are inputs of the Wrapping process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="WrappingKind" use="required">
@@ -2660,6 +3002,9 @@
 	</xs:element>
 	<xs:element name="BindingIntent" substitutionGroup="ProductIntent" type="BindingIntent"/>
 	<xs:complexType name="BindingIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent specifies the binding intent for a Product using information that identifies the desired type of binding and which sides SHALL be bound. All other Products SHALL be bound in the order of their appearance in BindingIntent/ @ChildRefs.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -2774,6 +3119,9 @@
 	</xs:element>
 	<xs:element name="LooseBindingParams" substitutionGroup="SpecificResource" type="LooseBindingParams"/>
 	<xs:complexType name="LooseBindingParams">
+		<xs:annotation>
+			<xs:documentation>LooseBindingParams describes the details of the LooseBinding process. Resource Properties Intent Pairing: BindingIntent</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -2803,6 +3151,9 @@
 	</xs:complexType>
 	<xs:element name="ColorIntent" substitutionGroup="ProductIntent" type="ColorIntent"/>
 	<xs:complexType name="ColorIntent">
+		<xs:annotation>
+			<xs:documentation>ColorIntent specifies the color and varnishing of the product. Each surface SHALL be specified individually in a SurfaceColor element.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -2813,6 +3164,9 @@
 	</xs:complexType>
 	<xs:element name="ProductionIntent" substitutionGroup="ProductIntent" type="ProductionIntent"/>
 	<xs:complexType name="ProductionIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent specifies the manufacturing intent and considerations for a Product using information that identifies the desired result or specified manufacturing path. If specific details of print quality, such as color quality, need to be specified, @Types SHOULD contain... [TRUNCATED]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -2834,6 +3188,9 @@
 	</xs:complexType>
 	<xs:element name="EmbossingIntent" substitutionGroup="ProductIntent" type="EmbossingIntent"/>
 	<xs:complexType name="EmbossingIntent">
+		<xs:annotation>
+			<xs:documentation>played or output SHALL be sent to the URL specified in FileSpec.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -2844,6 +3201,9 @@
 	</xs:complexType>
 	<xs:element name="FoldingIntent" substitutionGroup="ProductIntent" type="FoldingIntent"/>
 	<xs:complexType name="FoldingIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent specifies the straight line folding, creasing and perforating of a product. Folds that are implied by</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -2859,6 +3219,9 @@
 	</xs:complexType>
 	<xs:element name="HoleMakingIntent" substitutionGroup="ProductIntent" type="HoleMakingIntent"/>
 	<xs:complexType name="HoleMakingIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent specifies the hole making intent for a Product. This Product Intent does not specify whether the media will be pre-drilled or the media will be drilled or punched as part of making the product.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -2869,6 +3232,9 @@
 	</xs:complexType>
 	<xs:element name="AssemblingIntent" substitutionGroup="ProductIntent" type="AssemblingIntent"/>
 	<xs:complexType name="AssemblingIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent element specifies the creation of a composite component by providing page location, position and attachment method of the respective child products that shall be assembled with the parent product. The containing Product SHALL be referenced in AssemblingIntent/@Container.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -2923,12 +3289,18 @@
 	</xs:element>
 	<xs:element name="IntentResource" substitutionGroup="ProductIntent" type="IntentResource"/>
 	<xs:complexType name="IntentResource">
+		<xs:annotation>
+			<xs:documentation>Extends ProductIntent; additional properties: none</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent"/>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:element name="LaminatingIntent" substitutionGroup="ProductIntent" type="LaminatingIntent"/>
 	<xs:complexType name="LaminatingIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent specifies the laminating intent for a Product. Intent Properties Process Resource Pairing: LaminatingParams</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:attribute name="Surface" use="required">
@@ -2951,6 +3323,9 @@
 	</xs:complexType>
 	<xs:element name="LayoutIntent" substitutionGroup="ProductIntent" type="LayoutIntent"/>
 	<xs:complexType name="LayoutIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent records the size of the Finished Pages for the product component. It does not, however, specify the size of any intermediate results such as press sheets.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:attribute name="Bleed" type="xs:float" use="optional"/>
@@ -2967,6 +3342,9 @@
 	</xs:complexType>
 	<xs:element name="MediaIntent" substitutionGroup="ProductIntent" type="MediaIntent"/>
 	<xs:complexType name="MediaIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent describes the media to be used for the Product. Note: The size of the Media is not defined in MediaIntent since this is dependent on the production process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -3006,6 +3384,9 @@
 	</xs:element>
 	<xs:element name="VariableIntent" substitutionGroup="ProductIntent" type="VariableIntent"/>
 	<xs:complexType name="VariableIntent">
+		<xs:annotation>
+			<xs:documentation>VariableIntent specifies the variations of the content for printed data with variable content such as lottery tickets or direct mail. Intent Properties Process Resource Pairing: DigitalPrintingParams, LayoutElementProductionParams</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:attribute name="Area" type="xs:float" use="optional"/>
@@ -3040,6 +3421,9 @@
 	</xs:complexType>
 	<xs:element name="ContentCheckIntent" substitutionGroup="ProductIntent" type="ContentCheckIntent"/>
 	<xs:complexType name="ContentCheckIntent">
+		<xs:annotation>
+			<xs:documentation>This Product Intent element specifies the prepress proofing and preflighting intent for a Product. Intent Properties Process Resource Pairing: ApprovalParams, ApprovalDetails, PreflightParams, PreflightReport</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -3101,6 +3485,9 @@
 	</xs:element>
 	<xs:element name="ShapeCuttingIntent" substitutionGroup="ProductIntent" type="ShapeCuttingIntent"/>
 	<xs:complexType name="ShapeCuttingIntent">
+		<xs:annotation>
+			<xs:documentation>ShapeCuttingIntent describes finishing of products with irregular shapes, including die cutting and adding windows to envelopes. Intent Properties Process Resource Pairing: CuttingParams, ShapeCuttingParams</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ProductIntent">
 				<xs:sequence>
@@ -3172,6 +3559,9 @@
 	</xs:element>
 	<xs:element name="ApprovalDetails" substitutionGroup="SpecificResource" type="ApprovalDetails"/>
 	<xs:complexType name="ApprovalDetails">
+		<xs:annotation>
+			<xs:documentation>The signed ApprovalDetails resource indicates whether a resource has been approved or rejected. Resource Properties Intent Pairing: ContentCheckIntent Input of Processes: Any Process Output of Processes: Approval</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3194,6 +3584,9 @@
 	</xs:complexType>
 	<xs:element name="ApprovalParams" substitutionGroup="SpecificResource" type="ApprovalParams"/>
 	<xs:complexType name="ApprovalParams">
+		<xs:annotation>
+			<xs:documentation>ApprovalParams provides the details of an Approval process. Resource Properties Intent Pairing: ContentCheckIntent Input of Processes: Approval</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3220,6 +3613,9 @@
 	</xs:element>
 	<xs:element name="Assembly" substitutionGroup="SpecificResource" type="Assembly"/>
 	<xs:complexType name="Assembly">
+		<xs:annotation>
+			<xs:documentation>Assembly describes how multiple BinderySignatures are bound together to produce a bound product. Resource Properties Intent Pairing: Input of Processes:</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3333,6 +3729,9 @@
 	</xs:element>
 	<xs:element name="BendingParams" substitutionGroup="SpecificResource" type="BendingParams"/>
 	<xs:complexType name="BendingParams">
+		<xs:annotation>
+			<xs:documentation>BendingParams describes the parameter set for a plate bending and punching Device. A plate is bent and/or punched to fit the press cylinder.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="Bend" type="xs:boolean" use="optional"/>
@@ -3343,6 +3742,9 @@
 	</xs:complexType>
 	<xs:element name="BinderySignature" substitutionGroup="SpecificResource" type="BinderySignature"/>
 	<xs:complexType name="BinderySignature">
+		<xs:annotation>
+			<xs:documentation>A BinderySignature represents both sides of a folding signature, a die cut surface or a flat product such as a postcard, each with one or more pages. Resource/Part/@BinderySignatureID SHALL be provided for a BinderySignature.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3437,6 +3839,9 @@
 	</xs:element>
 	<xs:element name="BoxFoldingParams" substitutionGroup="SpecificResource" type="BoxFoldingParams"/>
 	<xs:complexType name="BoxFoldingParams">
+		<xs:annotation>
+			<xs:documentation>BoxFoldingParams defines the parameters for folding and gluing blanks to folded flat boxes in a box folder-gluer Device. Resource Properties Input of Processes: BoxFolding</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3533,6 +3938,9 @@
 	</xs:element>
 	<xs:element name="Color" substitutionGroup="SpecificResource" type="Color"/>
 	<xs:complexType name="Color">
+		<xs:annotation>
+			<xs:documentation>Color describes the details of spot color inks, process color inks and any other coating, for instance varnish or gloss coat-</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3580,6 +3988,9 @@
 	</xs:element>
 	<xs:element name="ColorantControl" substitutionGroup="SpecificResource" type="ColorantControl"/>
 	<xs:complexType name="ColorantControl">
+		<xs:annotation>
+			<xs:documentation>ColorantControl defines how color separations of PDL or raster data SHALL be output on a target Device or file. Color separations can be either output as real colorants, mapped to process colorants or ignored.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3707,6 +4118,9 @@
 	</xs:element>
 	<xs:element name="Component" substitutionGroup="SpecificResource" type="Component"/>
 	<xs:complexType name="Component">
+		<xs:annotation>
+			<xs:documentation>Component is used to describe the unprinted media, Partial and Final Products in the press and postpress area, such as a pile of folded sheets that have been collected and are intended to be joined and trimmed. Nearly every postpress process has Component resources as an input as well as an output.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3732,6 +4146,9 @@
 	</xs:complexType>
 	<xs:element name="Contact" substitutionGroup="SpecificResource" type="Contact"/>
 	<xs:complexType name="Contact">
+		<xs:annotation>
+			<xs:documentation>Modified in XJDF 2.2 When specifying the role of a contact, values from the following table are recommended.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3748,6 +4165,9 @@
 	</xs:complexType>
 	<xs:element name="Content" substitutionGroup="SpecificResource" type="Content"/>
 	<xs:complexType name="Content">
+		<xs:annotation>
+			<xs:documentation>When specifying the type of content required or delivered, values from the following table are recommended.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3792,6 +4212,9 @@
 	</xs:element>
 	<xs:element name="ConventionalPrintingParams" substitutionGroup="SpecificResource" type="ConventionalPrintingParams"/>
 	<xs:complexType name="ConventionalPrintingParams">
+		<xs:annotation>
+			<xs:documentation>ConventionalPrintingParams defines the Device specific setup of the ConventionalPrinting process. Resource Properties Input of Processes: ConventionalPrinting</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="Drying" type="EnumDrying" use="optional"/>
@@ -3864,6 +4287,9 @@
 	</xs:element>
 	<xs:element name="DeliveryParams" substitutionGroup="SpecificResource" type="DeliveryParams"/>
 	<xs:complexType name="DeliveryParams">
+		<xs:annotation>
+			<xs:documentation>DeliveryParams provides information needed by a Delivery process. A Delivery process is the sending or receiving of one or more products to one or more delivery destinations.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3929,6 +4355,9 @@
 	</xs:element>
 	<xs:element name="DieLayout" substitutionGroup="SpecificResource" type="DieLayout"/>
 	<xs:complexType name="DieLayout">
+		<xs:annotation>
+			<xs:documentation>DieLayout represents a die layout described in an external file. This resource is also used as the input for the actual die making process and is also used in Stripping.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3963,6 +4392,9 @@
 	</xs:complexType>
 	<xs:element name="DieLayoutProductionParams" substitutionGroup="SpecificResource" type="DieLayoutProductionParams"/>
 	<xs:complexType name="DieLayoutProductionParams">
+		<xs:annotation>
+			<xs:documentation>Parameters for the die layout. Resource Properties Input of Processes: DieLayoutProduction</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -3976,6 +4408,9 @@
 	</xs:complexType>
 	<xs:element name="DigitalPrintingParams" substitutionGroup="SpecificResource" type="DigitalPrintingParams"/>
 	<xs:complexType name="DigitalPrintingParams">
+		<xs:annotation>
+			<xs:documentation>Specific parameters to set up the machinery. Any process coordinate transformations that apply to DigitalPrinting SHALL be specified in the respective parent Resource/ @Orientation or Resource/@Transformation.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="Collate" use="optional">
@@ -4063,6 +4498,9 @@
 	</xs:element>
 	<xs:element name="ExposedMedia" substitutionGroup="SpecificResource" type="ExposedMedia"/>
 	<xs:complexType name="ExposedMedia">
+		<xs:annotation>
+			<xs:documentation>creases from the registered edge to the edge opposite to the registered edge. The X-axis is aligned with the registered edge.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4143,6 +4581,9 @@
 	</xs:element>
 	<xs:element name="FeedingParams" substitutionGroup="SpecificResource" type="FeedingParams"/>
 	<xs:complexType name="FeedingParams">
+		<xs:annotation>
+			<xs:documentation>The parameters for any XJDF feeder processing Device. Resource Properties Input of Processes: Feeding</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4208,6 +4649,9 @@
 	</xs:element>
 	<xs:element name="FontPolicy" substitutionGroup="SpecificResource" type="FontPolicy"/>
 	<xs:complexType name="FontPolicy">
+		<xs:annotation>
+			<xs:documentation>FontPolicy defines the policies that Devices SHALL follow when font errors occur while PDL files are being processed. When fonts are referenced by PDL files but are not provided, Devices SHALL provide one of the following two fallback behaviors: 1 The Device provides a standard... [TRUNCATED]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="PreferredFont" type="xs:NMTOKEN" use="required"/>
@@ -4277,6 +4721,9 @@
 	</xs:element>
 	<xs:element name="ImageCompressionParams" substitutionGroup="SpecificResource" type="ImageCompressionParams"/>
 	<xs:complexType name="ImageCompressionParams">
+		<xs:annotation>
+			<xs:documentation>ImageCompressionParams provides a set of controls that determines how images will be compressed. Resource Properties Input of Processes: PDLCreation</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4287,6 +4734,9 @@
 	</xs:complexType>
 	<xs:element name="ImageEnhancementParams" substitutionGroup="SpecificResource" type="ImageEnhancementParams"/>
 	<xs:complexType name="ImageEnhancementParams">
+		<xs:annotation>
+			<xs:documentation>Resource Properties ImageEnhancementParams describes the controls for manipulating images.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4305,6 +4755,9 @@
 	</xs:element>
 	<xs:element name="ImageSetterParams" substitutionGroup="SpecificResource" type="ImageSetterParams"/>
 	<xs:complexType name="ImageSetterParams">
+		<xs:annotation>
+			<xs:documentation>ImageSetterParams specifies the settings for an imagesetter. Both filmsetter settings and platesetter settings are described with this resource.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="AdvanceDistance" type="xs:float" use="optional"/>
@@ -4381,6 +4834,9 @@
 	</xs:element>
 	<xs:element name="Layout" substitutionGroup="SpecificResource" type="Layout"/>
 	<xs:complexType name="Layout">
+		<xs:annotation>
+			<xs:documentation>Layout is used both for fixed-layout and for automated printing.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4445,6 +4901,9 @@
 	</xs:element>
 	<xs:element name="LayoutElementProductionParams" substitutionGroup="SpecificResource" type="LayoutElementProductionParams"/>
 	<xs:complexType name="LayoutElementProductionParams">
+		<xs:annotation>
+			<xs:documentation>LayoutElementProductionParams is needed for LayoutElementProduction. This resource contains detailed information about the type of RunList to be produced.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4457,6 +4916,9 @@
 	</xs:complexType>
 	<xs:element name="LayoutShift" substitutionGroup="SpecificResource" type="LayoutShift"/>
 	<xs:complexType name="LayoutShift">
+		<xs:annotation>
+			<xs:documentation>LayoutShift defines the parameters for separation dependent paper stretch compensation. Resource Properties Input of Processes: LayoutShifting</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4474,6 +4936,9 @@
 	</xs:element>
 	<xs:element name="ManualLaborParams" substitutionGroup="SpecificResource" type="ManualLaborParams"/>
 	<xs:complexType name="ManualLaborParams">
+		<xs:annotation>
+			<xs:documentation>ManualLaborParams describes the parameters to qualify generic manual work within graphic arts production. Additional Comment elements will generally be needed to describe the work in human readable form.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="LaborType" type="xs:NMTOKEN" use="required"/>
@@ -4482,6 +4947,9 @@
 	</xs:complexType>
 	<xs:element name="Media" substitutionGroup="SpecificResource" type="Media"/>
 	<xs:complexType name="Media">
+		<xs:annotation>
+			<xs:documentation>SeparateBlanks â€“ Manual separation of blanks from a sheet after die cutting.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4599,6 +5067,9 @@
 	</xs:element>
 	<xs:element name="MiscConsumable" substitutionGroup="SpecificResource" type="MiscConsumable"/>
 	<xs:complexType name="MiscConsumable">
+		<xs:annotation>
+			<xs:documentation>The MiscConsumable resource is intended for cost accounting, inventory control and availability scheduling of supplies used in the production workflow where a more detailed parameterization of the resource is not necessary. MiscConsumable SHOULD not be used to describe resources... [TRUNCATED]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4756,6 +5227,9 @@
 	</xs:element>
 	<xs:element name="PDLCreationParams" substitutionGroup="SpecificResource" type="PDLCreationParams"/>
 	<xs:complexType name="PDLCreationParams">
+		<xs:annotation>
+			<xs:documentation>PDLCreationParams describes the details of generating the supported output PDL types used in the PDLCreation process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4839,6 +5313,9 @@
 	</xs:element>
 	<xs:element name="PreflightParams" substitutionGroup="SpecificResource" type="PreflightParams"/>
 	<xs:complexType name="PreflightParams">
+		<xs:annotation>
+			<xs:documentation>The PreflightParams resource specifies the tests for the Preflight process to run. Resource Properties Intent Pairing: Input of Processes: ContentCheckIntent</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4863,6 +5340,9 @@
 	</xs:element>
 	<xs:element name="PreflightReport" substitutionGroup="SpecificResource" type="PreflightReport"/>
 	<xs:complexType name="PreflightReport">
+		<xs:annotation>
+			<xs:documentation>The PreflightReport resource describes the results of the preflight tests specified in PreflightParams. Resource Properties Intent Pairing: ContentCheckIntent Output of Processes: Preflight</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4891,6 +5371,9 @@
 	</xs:element>
 	<xs:element name="Preview" substitutionGroup="SpecificResource" type="Preview"/>
 	<xs:complexType name="Preview">
+		<xs:annotation>
+			<xs:documentation>The preview of the content of a surface. It can be used for the calculation of ink coverage (Part/@PreviewType=&amp;quot;Separation&amp;quot;) or as a visual representation of what is currently processed in a Device (Part/@PreviewType=&amp;quot;Viewable&amp;quot; or Part/... [TRUNCATED]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4914,7 +5397,7 @@
 							<xs:enumeration value="CIP3Multiple"/>
 							<xs:enumeration value="CIP3Single"/>
 						</xs:restriction>
-					</xs:simpleType>					
+					</xs:simpleType>
 				</xs:attribute>
 				<xs:attribute name="Resolution" type="XYPair" use="optional"/>
 				<xs:attribute name="Size" type="XYPair" use="optional"/>
@@ -4929,6 +5412,9 @@
 	</xs:element>
 	<xs:element name="QualityControlParams" substitutionGroup="SpecificResource" type="QualityControlParams"/>
 	<xs:complexType name="QualityControlParams">
+		<xs:annotation>
+			<xs:documentation>QualityControlParams defines the set of parameters for the quality control process. The specific measurement conditions SHOULD be defined in specialized subelements such as BindingQuality or as subelements of the parent Resource that are</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -4958,6 +5444,9 @@
 	</xs:complexType>
 	<xs:element name="QualityControlResult" substitutionGroup="SpecificResource" type="QualityControlResult"/>
 	<xs:complexType name="QualityControlResult">
+		<xs:annotation>
+			<xs:documentation>QualityControlResult defines the set of results from a QualityControl process. The specific measurements SHOULD be returned in specialized subelements such as BindingQuality or as a subelement of the parent Resource that is in a foreign namespace.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5126,6 +5615,9 @@
 	</xs:element>
 	<xs:element name="RunList" substitutionGroup="SpecificResource" type="RunList"/>
 	<xs:complexType name="RunList">
+		<xs:annotation>
+			<xs:documentation>A RunList defines one or more printable logical documents or Document Sets that MAY be defined in one or more external physical PDL or image files. It retains the properties of the original documents, e.g.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5189,6 +5681,9 @@
 	</xs:element>
 	<xs:element name="SeparationControlParams" substitutionGroup="SpecificResource" type="SeparationControlParams"/>
 	<xs:complexType name="SeparationControlParams">
+		<xs:annotation>
+			<xs:documentation>ScreenSelector SHALL contain the complete set of parameters for a given screening operation.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5199,6 +5694,9 @@
 	</xs:complexType>
 	<xs:element name="ShapeDef" substitutionGroup="SpecificResource" type="ShapeDef"/>
 	<xs:complexType name="ShapeDef">
+		<xs:annotation>
+			<xs:documentation>A structural design describing a 2D surface with paths that describe different finishing operations such as cutting, creasing, perforation, etc. In the case of box production this resource is a description of the unprinted blank box as it will be</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5221,6 +5719,9 @@
 	</xs:complexType>
 	<xs:element name="ShapeDefProductionParams" substitutionGroup="SpecificResource" type="ShapeDefProductionParams"/>
 	<xs:complexType name="ShapeDefProductionParams">
+		<xs:annotation>
+			<xs:documentation>Parameters for the structural design. The shape is defined by a collection of Shape elements.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5251,6 +5752,9 @@
 	</xs:element>
 	<xs:element name="SheetOptimizingParams" substitutionGroup="SpecificResource" type="SheetOptimizingParams"/>
 	<xs:complexType name="SheetOptimizingParams">
+		<xs:annotation>
+			<xs:documentation>SheetOptimizingParams describes the parameter set for the SheetOptimizing process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5271,6 +5775,9 @@
 	</xs:complexType>
 	<xs:element name="SheetOptimizingReport" substitutionGroup="SpecificResource" type="SheetOptimizingReport"/>
 	<xs:complexType name="SheetOptimizingReport">
+		<xs:annotation>
+			<xs:documentation>New in XJDF 2.2 Output of Processes: SheetOptimizing SheetOptimizingReport SHALL specify a summary of the Gang quality. The amounts defined in Resource/AmountPool SHALL specify the planned good and waste production of the respective sheets.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5435,7 +5942,7 @@
 				<xs:element maxOccurs="unbounded" minOccurs="0" ref="CutMark"/>
 				<xs:element maxOccurs="unbounded" minOccurs="0" ref="RegisterMark"/>
 				<xs:element maxOccurs="unbounded" minOccurs="0" ref="ScavengerArea"/>
-				</xs:sequence>
+			</xs:sequence>
 			<xs:attribute name="Surface" type="Face" use="required"/>
 			<xs:anyAttribute namespace="##other" processContents="lax"/>
 		</xs:complexType>
@@ -5521,6 +6028,9 @@
 	</xs:element>
 	<xs:element name="TransferCurve" substitutionGroup="SpecificResource" type="TransferCurve"/>
 	<xs:complexType name="TransferCurve">
+		<xs:annotation>
+			<xs:documentation>TransferCurve elements specify the characteristic curve of transfer of densities between systems and the relation between the various process coordinate systems. For more details on transfer curves and their usage, refer to the CIP3 PPF specification at:[CIP3 - PPF].</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="CTM" type="matrix" use="optional"/>
@@ -5530,6 +6040,9 @@
 	</xs:complexType>
 	<xs:element name="UsageCounter" substitutionGroup="SpecificResource" type="UsageCounter"/>
 	<xs:complexType name="UsageCounter">
+		<xs:annotation>
+			<xs:documentation>Many Devices use counters to track equipment utilization or work performed, such as impressions produced or variable data documents generated. UsageCounter represents a type of equipment or software usage that is tracked by the value of a usage counter used by a Device to record the... [TRUNCATED]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="CounterTypes" type="xs:NMTOKENS" use="optional"/>
@@ -5547,6 +6060,9 @@
 	</xs:complexType>
 	<xs:element name="BundlingParams" substitutionGroup="SpecificResource" type="BundlingParams"/>
 	<xs:complexType name="BundlingParams">
+		<xs:annotation>
+			<xs:documentation>BundlingParams describes the details of a Bundling process. Resource Properties Input of Processes: Bundling</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="Copies" type="xs:int" use="optional"/>
@@ -5638,6 +6154,9 @@
 	</xs:element>
 	<xs:element name="FoldingParams" substitutionGroup="SpecificResource" type="FoldingParams"/>
 	<xs:complexType name="FoldingParams">
+		<xs:annotation>
+			<xs:documentation>FoldingParams describes the folding parameters, including the sequence of folding steps. After each folding step of a folding procedure, the origin of the coordinate system SHALL be moved to the lower left corner of the intermediate folding product.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5766,6 +6285,9 @@
 	</xs:element>
 	<xs:element name="HoleMakingParams" substitutionGroup="SpecificResource" type="HoleMakingParams"/>
 	<xs:complexType name="HoleMakingParams">
+		<xs:annotation>
+			<xs:documentation>HoleMakingParams specifies the shape and positions of holes in a Component. Resource Properties Intent Pairing: HoleMakingIntent Input of Processes: HoleMaking</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5835,6 +6357,9 @@
 	</xs:element>
 	<xs:element name="StitchingParams" substitutionGroup="SpecificResource" type="StitchingParams"/>
 	<xs:complexType name="StitchingParams">
+		<xs:annotation>
+			<xs:documentation>StitchingParams provides the parameters for the Stitching process. The process coordinate system is defined as follows: â€¢ The X-axis is aligned with the second registered edge, and it increases from the binding edge to the face edge.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5880,6 +6405,9 @@
 	</xs:complexType>
 	<xs:element name="ThreadSewingParams" substitutionGroup="SpecificResource" type="ThreadSewingParams"/>
 	<xs:complexType name="ThreadSewingParams">
+		<xs:annotation>
+			<xs:documentation>ThreadSewingParams provides the parameters for the ThreadSewing process. The process coordinate system is defined as follows: The Y-axis is aligned with the binding edge.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="BlindStitch" type="xs:boolean" use="optional"/>
@@ -5902,6 +6430,9 @@
 	</xs:complexType>
 	<xs:element name="TrimmingParams" substitutionGroup="SpecificResource" type="TrimmingParams"/>
 	<xs:complexType name="TrimmingParams">
+		<xs:annotation>
+			<xs:documentation>TrimmingParams provides the parameters for the Trimming process. Resource Properties Input of Processes: Trimming</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="Height" type="xs:float" use="optional"/>
@@ -5922,6 +6453,9 @@
 	</xs:complexType>
 	<xs:element name="WebInlineFinishingParams" substitutionGroup="SpecificResource" type="WebInlineFinishingParams"/>
 	<xs:complexType name="WebInlineFinishingParams">
+		<xs:annotation>
+			<xs:documentation>WebInlineFinishingParams specifies the parameters for web inline finishing equipment using the WebInlineFinishing process.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -5943,6 +6477,9 @@
 	</xs:element>
 	<xs:element name="ColorCorrectionParams" substitutionGroup="SpecificResource" type="ColorCorrectionParams"/>
 	<xs:complexType name="ColorCorrectionParams">
+		<xs:annotation>
+			<xs:documentation>ColorCorrectionParams provides the information needed to algorithmically correct colors on some PDL pages or content elements such as image, graphics or formatted text. Resource Properties Intent Pairing: ColorIntent Input of Processes: ColorCorrection</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -6007,6 +6544,9 @@
 	</xs:element>
 	<xs:element name="ColorSpaceConversionParams" substitutionGroup="SpecificResource" type="ColorSpaceConversionParams"/>
 	<xs:complexType name="ColorSpaceConversionParams">
+		<xs:annotation>
+			<xs:documentation>This set of parameters defines the rules for a ColorSpaceConversion process, the elements of which define the set of operations to be performed. Information inside the ColorSpaceConversionOp elements define the operation and identifies the color spaces and types of objects to operate on.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -6026,6 +6566,9 @@
 	</xs:complexType>
 	<xs:element name="Ink" substitutionGroup="SpecificResource" type="Ink"/>
 	<xs:complexType name="Ink">
+		<xs:annotation>
+			<xs:documentation>When specifying coating types, such as ink or varnish, values from the following table are recommended.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -6039,6 +6582,9 @@
 	</xs:complexType>
 	<xs:element name="InkZoneCalculationParams" substitutionGroup="SpecificResource" type="InkZoneCalculationParams"/>
 	<xs:complexType name="InkZoneCalculationParams">
+		<xs:annotation>
+			<xs:documentation>InkZoneCalculationParams specifies the parameters for the InkZoneCalculation process. Resource Properties Input of Processes: InkZoneCalculation</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -6054,6 +6600,9 @@
 	</xs:complexType>
 	<xs:element name="InkZoneProfile" substitutionGroup="SpecificResource" type="InkZoneProfile"/>
 	<xs:complexType name="InkZoneProfile">
+		<xs:annotation>
+			<xs:documentation>InkZoneProfile specifies ink zone settings that are specific to the geometry of the printing Device being used. InkZoneProfile elements are independent of the Device details.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="ZoneHeight" type="xs:float" use="optional"/>
@@ -6119,6 +6668,9 @@
 	</xs:element>
 	<xs:element name="PreviewGenerationParams" substitutionGroup="SpecificResource" type="PreviewGenerationParams"/>
 	<xs:complexType name="PreviewGenerationParams">
+		<xs:annotation>
+			<xs:documentation>Parameters specifying the size and the type of the preview.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="AspectRatio" use="optional">
@@ -6177,6 +6729,9 @@
 	</xs:element>
 	<xs:element name="RenderingParams" substitutionGroup="SpecificResource" type="RenderingParams"/>
 	<xs:complexType name="RenderingParams">
+		<xs:annotation>
+			<xs:documentation>This set of parameters identifies how the Rendering process SHALL operate. Specifically, these parameters define the expected output of the RunList that the Rendering process creates.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -6202,6 +6757,9 @@
 	</xs:complexType>
 	<xs:element name="ScreeningParams" substitutionGroup="SpecificResource" type="ScreeningParams"/>
 	<xs:complexType name="ScreeningParams">
+		<xs:annotation>
+			<xs:documentation>ScreeningParams specifies the parameters of the Screening process. Resource Properties Input of Processes: Screening</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -6213,6 +6771,9 @@
 	</xs:complexType>
 	<xs:element name="TrappingParams" substitutionGroup="SpecificResource" type="TrappingParams"/>
 	<xs:complexType name="TrappingParams">
+		<xs:annotation>
+			<xs:documentation>TrappingParams provides a set of controls that are used to generate traps that are used to avoid mis-registration. These parameters MAY vary for different colorants so that TrappingParams MAY be partitioned by @Separation.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="ImageInternalTrapping" type="xs:boolean" use="optional"/>
@@ -6228,6 +6789,9 @@
 	</xs:complexType>
 	<xs:element name="PrintCondition" substitutionGroup="SpecificResource" type="PrintCondition"/>
 	<xs:complexType name="PrintCondition">
+		<xs:annotation>
+			<xs:documentation>New in XJDF 2.1 PrintCondition is used to describe the target print condition for a given printing process. At least one Resource/Part/ @PrintCondition SHALL be specified for each ResourceSet[@Name=&amp;quot;PrintCondition&amp;quot;]/Resource and SHALL be unique in a workflow.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="ColorantOrder" type="xs:NMTOKENS" use="optional"/>
@@ -6238,6 +6802,9 @@
 	</xs:complexType>
 	<xs:element name="WindingParams" substitutionGroup="SpecificResource" type="WindingParams"/>
 	<xs:complexType name="WindingParams">
+		<xs:annotation>
+			<xs:documentation>The parameters for the Winding process. web press.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:attribute name="Copies" type="xs:int" use="optional"/>
@@ -6249,6 +6816,9 @@
 	</xs:complexType>
 	<xs:element name="RasterReadingParams" substitutionGroup="SpecificResource" type="RasterReadingParams"/>
 	<xs:complexType name="RasterReadingParams">
+		<xs:annotation>
+			<xs:documentation>This set of parameters specifies the details for RasterReading. Resource Properties Input of Processes: RasterReading</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="SpecificResource">
 				<xs:sequence>
@@ -6268,6 +6838,9 @@
 	</xs:complexType>
 	<xs:element name="CommandModifyQueueEntry" substitutionGroup="Command" type="CommandModifyQueueEntry"/>
 	<xs:complexType name="CommandModifyQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Modifies the properties of one or more QueueEntry elements. ResponseModifyQueueEntry</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6278,6 +6851,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseModifyQueueEntry" substitutionGroup="Response" type="ResponseModifyQueueEntry"/>
 	<xs:complexType name="ResponseModifyQueueEntry">
+		<xs:annotation>
+			<xs:documentation>ResponseModifyQueueEntry QueryNotification ResponseNotification Used to signal events due to any activities of a Device, operator, etc. Generally sent as signals.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6315,6 +6891,9 @@
 	</xs:element>
 	<xs:element name="CommandForceGang" substitutionGroup="Command" type="CommandForceGang"/>
 	<xs:complexType name="CommandForceGang">
+		<xs:annotation>
+			<xs:documentation>/gangs/force DEVICE MESSAGE ENDPOIN T</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6325,6 +6904,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseForceGang" substitutionGroup="Response" type="ResponseForceGang"/>
 	<xs:complexType name="ResponseForceGang">
+		<xs:annotation>
+			<xs:documentation>AuditNotification, Response, ResponseForceGang, ResponseGangStatus, ResponseKnownDevices, ResponseKnownMessages, ResponseKnownSubscriptions, ResponseModifyQueueEntry, ResponseNotification, SignalNotification, ResponsePipeControl, ResponseQueueStatus, ResponseRequestQueueEntry,... [TRUNCATED]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
             </xs:extension>
@@ -6332,6 +6914,9 @@
 	</xs:complexType>
 	<xs:element name="QueryGangStatus" substitutionGroup="Query" type="QueryGangStatus"/>
 	<xs:complexType name="QueryGangStatus">
+		<xs:annotation>
+			<xs:documentation>/gangs Note: This endpoint is for use with a synchronous QueryGangStatus.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
 				<xs:sequence>
@@ -6342,6 +6927,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseGangStatus" substitutionGroup="Response" type="ResponseGangStatus"/>
 	<xs:complexType name="ResponseGangStatus">
+		<xs:annotation>
+			<xs:documentation>AuditNotification, Response, ResponseForceGang, ResponseGangStatus, ResponseKnownDevices, ResponseKnownMessages, ResponseKnownSubscriptions, ResponseModifyQueueEntry, ResponseNotification, SignalNotification, ResponsePipeControl, ResponseQueueStatus, ResponseRequestQueueEntry,... [TRUNCATED]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6352,6 +6940,9 @@
 	</xs:complexType>
 	<xs:element name="SignalGangStatus" substitutionGroup="Signal" type="SignalGangStatus"/>
 	<xs:complexType name="SignalGangStatus">
+		<xs:annotation>
+			<xs:documentation>Note: The endpoint is specified by the Controller in QueryGangStatus/Subscription/@URL.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
 				<xs:sequence>
@@ -6362,6 +6953,9 @@
 	</xs:complexType>
 	<xs:element name="QueryKnownDevices" substitutionGroup="Query" type="QueryKnownDevices"/>
 	<xs:complexType name="QueryKnownDevices">
+		<xs:annotation>
+			<xs:documentation>Returns information about the Devices that are controlled by a Controller. ResponseKnownDevices SignalKnownDevices</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
 				<xs:sequence>
@@ -6373,6 +6967,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseKnownDevices" substitutionGroup="Response" type="ResponseKnownDevices"/>
 	<xs:complexType name="ResponseKnownDevices">
+		<xs:annotation>
+			<xs:documentation>all lower level Devices that are supplied in the ResponseKnownDevices. 2b Device sends ResponseKnownDevices to Controller.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6383,6 +6980,9 @@
 	</xs:complexType>
 	<xs:element name="SignalKnownDevices" substitutionGroup="Signal" type="SignalKnownDevices"/>
 	<xs:complexType name="SignalKnownDevices">
+		<xs:annotation>
+			<xs:documentation>SignalKnownDevices Any Process</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
 				<xs:sequence>
@@ -6393,12 +6993,18 @@
 	</xs:complexType>
 	<xs:element name="QueryKnownMessages" substitutionGroup="Query" type="QueryKnownMessages"/>
 	<xs:complexType name="QueryKnownMessages">
+		<xs:annotation>
+			<xs:documentation>Returns a list of all messages that are supported by the Controller. ResponseKnownMessages</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query"/>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:element name="ResponseKnownMessages" substitutionGroup="Response" type="ResponseKnownMessages"/>
 	<xs:complexType name="ResponseKnownMessages">
+		<xs:annotation>
+			<xs:documentation>1b Device sends ResponseKnownMessages to Controller. The Device SHOULD respond with a list of known messages.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6409,6 +7015,9 @@
 	</xs:complexType>
 	<xs:element name="QueryKnownSubscriptions" substitutionGroup="Query" type="QueryKnownSubscriptions"/>
 	<xs:complexType name="QueryKnownSubscriptions">
+		<xs:annotation>
+			<xs:documentation>Returns a list of active persistent channels. ResponseKnownSubscriptions SignalKnownSubscriptions</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
 				<xs:sequence>
@@ -6419,6 +7028,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseKnownSubscriptions" substitutionGroup="Response" type="ResponseKnownSubscriptions"/>
 	<xs:complexType name="ResponseKnownSubscriptions">
+		<xs:annotation>
+			<xs:documentation>3b Device sends ResponseKnownSubscriptions to Controller. The Device SHOULD respond with a list of known subscriptions.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6429,6 +7041,9 @@
 	</xs:complexType>
 	<xs:element name="SignalKnownSubscriptions" substitutionGroup="Signal" type="SignalKnownSubscriptions"/>
 	<xs:complexType name="SignalKnownSubscriptions">
+		<xs:annotation>
+			<xs:documentation>ResponseKnownSubscriptions, SignalKnownSubscriptions, ResponseStopPersistentChannel</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
 				<xs:sequence>
@@ -6439,6 +7054,9 @@
 	</xs:complexType>
 	<xs:element name="QueryNotification" substitutionGroup="Query" type="QueryNotification"/>
 	<xs:complexType name="QueryNotification">
+		<xs:annotation>
+			<xs:documentation>/notifications Note: This endpoint is for use with a synchronous QueryNotification.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
 				<xs:sequence>
@@ -6450,6 +7068,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseNotification" substitutionGroup="Response" type="ResponseNotification"/>
 	<xs:complexType name="ResponseNotification">
+		<xs:annotation>
+			<xs:documentation>message from the sender. If the incoming message could not be parsed, the response SHALL be a ResponseNotification.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
             </xs:extension>
@@ -6457,6 +7078,9 @@
 	</xs:complexType>
 	<xs:element name="SignalNotification" substitutionGroup="Signal" type="SignalNotification"/>
 	<xs:complexType name="SignalNotification">
+		<xs:annotation>
+			<xs:documentation>SignalNotification SHOULD be used to send milestone events. Machine events SHOULD be provided in the context of a SignalStatus or SignalResource in order to provide additional context of the event such as counter values and job identifiers and SHOULD NOT be sent in SignalNotification messages.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
 				<xs:sequence>
@@ -6478,6 +7102,9 @@
 	</xs:element>
 	<xs:element name="CommandPipeControl" substitutionGroup="Command" type="CommandPipeControl"/>
 	<xs:complexType name="CommandPipeControl">
+		<xs:annotation>
+			<xs:documentation>/pipes Note: The endpoint is specified by the Controller in QueryQueueStatus/Subscription/@URL.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6488,6 +7115,9 @@
 	</xs:complexType>
 	<xs:element name="ResponsePipeControl" substitutionGroup="Response" type="ResponsePipeControl"/>
 	<xs:complexType name="ResponsePipeControl">
+		<xs:annotation>
+			<xs:documentation>ResponsePipeControl/@ReturnCode SHALL be set to &amp;quot;0&amp;quot; if the CommandPipeControl has been accepted by the receiver. If not</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
             </xs:extension>
@@ -6495,6 +7125,9 @@
 	</xs:complexType>
 	<xs:element name="QueryQueueStatus" substitutionGroup="Query" type="QueryQueueStatus"/>
 	<xs:complexType name="QueryQueueStatus">
+		<xs:annotation>
+			<xs:documentation>/queue-entries Note: This endpoint is for use with a synchronous QueryQueueStatus.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
 				<xs:sequence>
@@ -6514,6 +7147,9 @@
 	</xs:element>
 	<xs:element name="ResponseQueueStatus" substitutionGroup="Response" type="ResponseQueueStatus"/>
 	<xs:complexType name="ResponseQueueStatus">
+		<xs:annotation>
+			<xs:documentation>ResponseQueueStatus, ResponseRequestQueueEntry, ResponseResource, ResponseResubmitQueueEntry, ResponseReturnQueueEntry, ResponseShutDown, ResponseStatus, ResponseStopPersistentChannel, ResponseSubmitQueueEntry, ResponseWakeUp</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6524,6 +7160,9 @@
 	</xs:complexType>
 	<xs:element name="SignalQueueStatus" substitutionGroup="Signal" type="SignalQueueStatus"/>
 	<xs:complexType name="SignalQueueStatus">
+		<xs:annotation>
+			<xs:documentation>Note: The endpoint is specified by the Controller in QueryQueueStatus/Subscription/@URL.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
 				<xs:sequence>
@@ -6534,6 +7173,9 @@
 	</xs:complexType>
 	<xs:element name="CommandRequestQueueEntry" substitutionGroup="Command" type="CommandRequestQueueEntry"/>
 	<xs:complexType name="CommandRequestQueueEntry">
+		<xs:annotation>
+			<xs:documentation>/queue-entries/request Note: The endpoint is specified by the Controller in QueryResource/Subscription/@URL.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6544,6 +7186,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseRequestQueueEntry" substitutionGroup="Response" type="ResponseRequestQueueEntry"/>
 	<xs:complexType name="ResponseRequestQueueEntry">
+		<xs:annotation>
+			<xs:documentation>The response to this message contains no element that is special for this message.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
             </xs:extension>
@@ -6551,6 +7196,9 @@
 	</xs:complexType>
 	<xs:element name="CommandResource" substitutionGroup="Command" type="CommandResource"/>
 	<xs:complexType name="CommandResource">
+		<xs:annotation>
+			<xs:documentation>Modified in XJDF 2.2 The CommandResource message SHALL be used to modify or create global Device databases such as media catalogs or lists of known Machine operators. Note: For modifications of job specific resources see CommandResubmitQueueEntry.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6561,6 +7209,9 @@
 	</xs:complexType>
 	<xs:element name="QueryResource" substitutionGroup="Query" type="QueryResource"/>
 	<xs:complexType name="QueryResource">
+		<xs:annotation>
+			<xs:documentation>The QueryResource message retrieves information about resources and can be made selective by specifying a ResourceQuParams element. QueryResource can be used to retrieve information about either job-specific or global Devices resources.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
 				<xs:sequence>
@@ -6572,6 +7223,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseResource" substitutionGroup="Response" type="ResponseResource"/>
 	<xs:complexType name="ResponseResource">
+		<xs:annotation>
+			<xs:documentation>When responding to QueryResource or CommandResource, ResponseResource returns a ResourceInfo that SHALL contain the queried information concerning the resources.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6582,6 +7236,9 @@
 	</xs:complexType>
 	<xs:element name="SignalResource" substitutionGroup="Signal" type="SignalResource"/>
 	<xs:complexType name="SignalResource">
+		<xs:annotation>
+			<xs:documentation>SignalResource returns a ResourceInfo that contains the information concerning the subscribed resources.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
 				<xs:sequence>
@@ -6592,6 +7249,9 @@
 	</xs:complexType>
 	<xs:element name="CommandResubmitQueueEntry" substitutionGroup="Command" type="CommandResubmitQueueEntry"/>
 	<xs:complexType name="CommandResubmitQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Replaces a queue entry without affecting the entryâ€™s parameters.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6602,6 +7262,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseResubmitQueueEntry" substitutionGroup="Response" type="ResponseResubmitQueueEntry"/>
 	<xs:complexType name="ResponseResubmitQueueEntry">
+		<xs:annotation>
+			<xs:documentation>CommandResubmitQueueEntry is used, for example, for late changes to a submitted XJDF.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
             </xs:extension>
@@ -6609,6 +7272,9 @@
 	</xs:complexType>
 	<xs:element name="CommandReturnQueueEntry" substitutionGroup="Command" type="CommandReturnQueueEntry"/>
 	<xs:complexType name="CommandReturnQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Returns a job that had been submitted with a SubmitQueueEntry to the Controller</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6619,6 +7285,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseReturnQueueEntry" substitutionGroup="Response" type="ResponseReturnQueueEntry"/>
 	<xs:complexType name="ResponseReturnQueueEntry">
+		<xs:annotation>
+			<xs:documentation>that originally submitted the job.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
             </xs:extension>
@@ -6626,6 +7295,9 @@
 	</xs:complexType>
 	<xs:element name="CommandShutDown" substitutionGroup="Command" type="CommandShutDown"/>
 	<xs:complexType name="CommandShutDown">
+		<xs:annotation>
+			<xs:documentation>Shuts down a Device. ResponseShutDown</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6636,12 +7308,18 @@
 	</xs:complexType>
 	<xs:element name="ResponseShutDown" substitutionGroup="Response" type="ResponseShutDown"/>
 	<xs:complexType name="ResponseShutDown">
+		<xs:annotation>
+			<xs:documentation>ResponseResubmitQueueEntry, ResponseReturnQueueEntry, ResponseShutDown, ResponseStatus, ResponseStopPersistentChannel, ResponseSubmitQueueEntry, ResponseWakeUp</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response"/>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:element name="QueryStatus" substitutionGroup="Query" type="QueryStatus"/>
 	<xs:complexType name="QueryStatus">
+		<xs:annotation>
+			<xs:documentation>Queries or signals the general status of a Device, Controller or job. ResponseStatus SignalStatus</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
 				<xs:sequence>
@@ -6653,6 +7331,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseStatus" substitutionGroup="Response" type="ResponseStatus"/>
 	<xs:complexType name="ResponseStatus">
+		<xs:annotation>
+			<xs:documentation>The following ResponseStatus to the subscription above is empty and @ReturnCode=&amp;quot;0&amp;quot; defines success. &amp;lt;XJMF xmlns=&amp;quot;http://www.CIP4.org/JDFSchema_2_0&amp;quot;&amp;gt; &amp;lt;Header DeviceID=&amp;quot;TestSender&amp;quot; ID=&amp;quot;l_000002&amp;quot;... [TRUNCATED]</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6663,6 +7344,9 @@
 	</xs:complexType>
 	<xs:element name="SignalStatus" substitutionGroup="Signal" type="SignalStatus"/>
 	<xs:complexType name="SignalStatus">
+		<xs:annotation>
+			<xs:documentation>Note: The endpoint is specified by the Controller in QueryStatus/Subscription/@URL.</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
 				<xs:sequence>
@@ -6673,6 +7357,9 @@
 	</xs:complexType>
 	<xs:element name="CommandStopPersistentChannel" substitutionGroup="Command" type="CommandStopPersistentChannel"/>
 	<xs:complexType name="CommandStopPersistentChannel">
+		<xs:annotation>
+			<xs:documentation>Closes a persistent channel. ResponseStopPersistentChannel</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6683,6 +7370,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseStopPersistentChannel" substitutionGroup="Response" type="ResponseStopPersistentChannel"/>
 	<xs:complexType name="ResponseStopPersistentChannel">
+		<xs:annotation>
+			<xs:documentation>ResponseStatus, ResponseStopPersistentChannel, ResponseSubmitQueueEntry, ResponseWakeUp</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6693,6 +7383,9 @@
 	</xs:complexType>
 	<xs:element name="CommandSubmitQueueEntry" substitutionGroup="Command" type="CommandSubmitQueueEntry"/>
 	<xs:complexType name="CommandSubmitQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Submits an XJDF to a queue in order to be executed. ResponseSubmitQueueEntry</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
 				<xs:sequence>
@@ -6703,6 +7396,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseSubmitQueueEntry" substitutionGroup="Response" type="ResponseSubmitQueueEntry"/>
 	<xs:complexType name="ResponseSubmitQueueEntry">
+		<xs:annotation>
+			<xs:documentation>ResponseSubmitQueueEntry Wakes up a Device that is in standby mode. ResponseWakeUp</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response">
 				<xs:sequence>
@@ -6713,6 +7409,9 @@
 	</xs:complexType>
 	<xs:element name="CommandWakeUp" substitutionGroup="Command" type="CommandWakeUp"/>
 	<xs:complexType name="CommandWakeUp">
+		<xs:annotation>
+			<xs:documentation>Wakes up a Device that is in standby mode. ResponseWakeUp</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Command">
             </xs:extension>
@@ -6720,6 +7419,9 @@
 	</xs:complexType>
 	<xs:element name="ResponseWakeUp" substitutionGroup="Response" type="ResponseWakeUp"/>
 	<xs:complexType name="ResponseWakeUp">
+		<xs:annotation>
+			<xs:documentation>Extends Response; additional properties: none</xs:documentation>
+		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Response"/>
 		</xs:complexContent>
