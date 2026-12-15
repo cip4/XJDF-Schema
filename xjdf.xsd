@@ -16468,7 +16468,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandModifyQueueEntry" substitutionGroup="Command" type="CommandModifyQueueEntry"/>
+	<xs:element name="CommandModifyQueueEntry" substitutionGroup="Command" type="CommandModifyQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Modifies the properties of one or more QueueEntry elements.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandModifyQueueEntry">
 		<xs:annotation>
 			<xs:documentation>Modifies the properties of one or more QueueEntry elements.</xs:documentation>
@@ -16485,7 +16489,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseModifyQueueEntry" substitutionGroup="Response" type="ResponseModifyQueueEntry"/>
+	<xs:element name="ResponseModifyQueueEntry" substitutionGroup="Response" type="ResponseModifyQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Response to CommandModifyQueueEntry, returning selected QueueEntry elements after the command has been executed. If at least one failure occurs due to an incorrect QueueEntry status, ReturnCode SHALL be set to a non-zero value that SHOULD be in the range 105 through 116.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseModifyQueueEntry">
 		<xs:annotation>
 			<xs:documentation>Response to CommandModifyQueueEntry, returning selected QueueEntry elements after the command has been executed. If at least one failure occurs due to an incorrect QueueEntry status, ReturnCode SHALL be set to a non-zero value that SHOULD be in the range 105 through 116.</xs:documentation>
@@ -16591,7 +16599,11 @@
 			<xs:anyAttribute namespace="##other" processContents="lax"/>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="CommandForceGang" substitutionGroup="Command" type="CommandForceGang"/>
+	<xs:element name="CommandForceGang" substitutionGroup="Command" type="CommandForceGang">
+		<xs:annotation>
+			<xs:documentation>ForceGang forces execution of selected queue entries that belong to a gang, even if the device-specific gang collection algorithm is not yet complete.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandForceGang">
 		<xs:annotation>
 			<xs:documentation>ForceGang forces execution of selected queue entries that belong to a gang, even if the device-specific gang collection algorithm is not yet complete.</xs:documentation>
@@ -16608,19 +16620,27 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseForceGang" substitutionGroup="Response" type="ResponseForceGang"/>
+	<xs:element name="ResponseForceGang" substitutionGroup="Response" type="ResponseForceGang">
+		<xs:annotation>
+			<xs:documentation>Response to CommandForceGang that reports whether forcing the selected gang queue entries was accepted, using standard Response semantics and ReturnCode.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseForceGang">
 		<xs:annotation>
-			<xs:documentation>Response message for ForceGang.</xs:documentation>
+			<xs:documentation>Response to CommandForceGang that reports whether forcing the selected gang queue entries was accepted, using standard Response semantics and ReturnCode.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ResponseWithSubscriptionInfo"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="QueryGangStatus" substitutionGroup="Query" type="QueryGangStatus"/>
+	<xs:element name="QueryGangStatus" substitutionGroup="Query" type="QueryGangStatus">
+		<xs:annotation>
+			<xs:documentation>QueryGangStatus requests status information for gang entries. Details are provided in GangInfo, and GangQuFilter can be supplied to select which gangs are queried.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="QueryGangStatus">
 		<xs:annotation>
-			<xs:documentation>GangStatus returns a description of gang entries. Details are provided in GangInfo. QueryGangStatus can include GangQuFilter to select which gangs are queried.</xs:documentation>
+			<xs:documentation>QueryGangStatus requests status information for gang entries. Details are provided in GangInfo, and GangQuFilter can be supplied to select which gangs are queried.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
@@ -16634,10 +16654,14 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseGangStatus" substitutionGroup="Response" type="ResponseGangStatus"/>
+	<xs:element name="ResponseGangStatus" substitutionGroup="Response" type="ResponseGangStatus">
+		<xs:annotation>
+			<xs:documentation>ResponseGangStatus returns GangInfo elements that describe the status of the queried gang entries.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseGangStatus">
 		<xs:annotation>
-			<xs:documentation>Response message for GangStatus. GangInfo elements describe the status of the queried gang entries.</xs:documentation>
+			<xs:documentation>ResponseGangStatus returns GangInfo elements that describe the status of the queried gang entries.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ResponseWithSubscriptionInfo">
@@ -16651,7 +16675,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="SignalGangStatus" substitutionGroup="Signal" type="SignalGangStatus"/>
+	<xs:element name="SignalGangStatus" substitutionGroup="Signal" type="SignalGangStatus">
+		<xs:annotation>
+			<xs:documentation>SignalGangStatus sends gang status updates over a persistent channel and includes GangInfo entries describing the selected gangs.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="SignalGangStatus">
 		<xs:annotation>
 			<xs:documentation>SignalGangStatus sends gang status updates over a persistent channel and includes GangInfo entries describing the selected gangs.</xs:documentation>
@@ -16668,7 +16696,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="QueryKnownDevices" substitutionGroup="Query" type="QueryKnownDevices"/>
+	<xs:element name="QueryKnownDevices" substitutionGroup="Query" type="QueryKnownDevices">
+		<xs:annotation>
+			<xs:documentation>KnownDevices requests information about devices controlled by a controller.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="QueryKnownDevices">
 		<xs:annotation>
 			<xs:documentation>KnownDevices requests information about devices controlled by a controller.</xs:documentation>
@@ -16685,7 +16717,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseKnownDevices" substitutionGroup="Response" type="ResponseKnownDevices"/>
+	<xs:element name="ResponseKnownDevices" substitutionGroup="Response" type="ResponseKnownDevices">
+		<xs:annotation>
+			<xs:documentation>ResponseKnownDevices returns Device entries, each representing one known device.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseKnownDevices">
 		<xs:annotation>
 			<xs:documentation>ResponseKnownDevices returns Device entries, each representing one known device.</xs:documentation>
@@ -16702,10 +16738,14 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="SignalKnownDevices" substitutionGroup="Signal" type="SignalKnownDevices"/>
+	<xs:element name="SignalKnownDevices" substitutionGroup="Signal" type="SignalKnownDevices">
+		<xs:annotation>
+			<xs:documentation>SignalKnownDevices sends Device entries describing known devices over a persistent channel.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="SignalKnownDevices">
 		<xs:annotation>
-			<xs:documentation>SignalKnownDevices returns Device entries describing known devices.</xs:documentation>
+			<xs:documentation>SignalKnownDevices sends Device entries describing known devices over a persistent channel.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
@@ -16719,16 +16759,24 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="QueryKnownMessages" substitutionGroup="Query" type="QueryKnownMessages"/>
+	<xs:element name="QueryKnownMessages" substitutionGroup="Query" type="QueryKnownMessages">
+		<xs:annotation>
+			<xs:documentation>QueryKnownMessages requests the list of message types supported by the controller.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="QueryKnownMessages">
 		<xs:annotation>
-			<xs:documentation>KnownMessages returns the list of message types supported by the controller.</xs:documentation>
+			<xs:documentation>QueryKnownMessages requests the list of message types supported by the controller.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseKnownMessages" substitutionGroup="Response" type="ResponseKnownMessages"/>
+	<xs:element name="ResponseKnownMessages" substitutionGroup="Response" type="ResponseKnownMessages">
+		<xs:annotation>
+			<xs:documentation>ResponseKnownMessages returns MessageService entries, each of which specifies one supported message.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseKnownMessages">
 		<xs:annotation>
 			<xs:documentation>ResponseKnownMessages returns MessageService entries, each of which specifies one supported message.</xs:documentation>
@@ -16745,7 +16793,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="QueryKnownSubscriptions" substitutionGroup="Query" type="QueryKnownSubscriptions"/>
+	<xs:element name="QueryKnownSubscriptions" substitutionGroup="Query" type="QueryKnownSubscriptions">
+		<xs:annotation>
+			<xs:documentation>KnownSubscriptions enables querying active persistent channels.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="QueryKnownSubscriptions">
 		<xs:annotation>
 			<xs:documentation>KnownSubscriptions enables querying active persistent channels.</xs:documentation>
@@ -16762,7 +16814,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseKnownSubscriptions" substitutionGroup="Response" type="ResponseKnownSubscriptions"/>
+	<xs:element name="ResponseKnownSubscriptions" substitutionGroup="Response" type="ResponseKnownSubscriptions">
+		<xs:annotation>
+			<xs:documentation>ResponseKnownSubscriptions returns SubscriptionInfo entries for active persistent channels selected by SubscriptionFilter.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseKnownSubscriptions">
 		<xs:annotation>
 			<xs:documentation>ResponseKnownSubscriptions returns SubscriptionInfo entries for active persistent channels selected by SubscriptionFilter.</xs:documentation>
@@ -16779,10 +16835,14 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="SignalKnownSubscriptions" substitutionGroup="Signal" type="SignalKnownSubscriptions"/>
+	<xs:element name="SignalKnownSubscriptions" substitutionGroup="Signal" type="SignalKnownSubscriptions">
+		<xs:annotation>
+			<xs:documentation>SignalKnownSubscriptions sends SubscriptionInfo entries for active persistent channels selected by the subscription filter criteria from QueryKnownSubscriptions.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="SignalKnownSubscriptions">
 		<xs:annotation>
-			<xs:documentation>SignalKnownSubscriptions returns SubscriptionInfo entries for active persistent channels selected by SubscriptionFilter.</xs:documentation>
+			<xs:documentation>SignalKnownSubscriptions sends SubscriptionInfo entries for active persistent channels selected by the subscription filter criteria from QueryKnownSubscriptions.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
@@ -16796,7 +16856,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="QueryNotification" substitutionGroup="Query" type="QueryNotification"/>
+	<xs:element name="QueryNotification" substitutionGroup="Query" type="QueryNotification">
+		<xs:annotation>
+			<xs:documentation>QueryNotification queries Notification messages and can include NotificationFilter to constrain the returned notifications.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="QueryNotification">
 		<xs:annotation>
 			<xs:documentation>QueryNotification queries Notification messages and can include NotificationFilter to constrain the returned notifications.</xs:documentation>
@@ -16813,16 +16877,24 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseNotification" substitutionGroup="Response" type="ResponseNotification"/>
+	<xs:element name="ResponseNotification" substitutionGroup="Response" type="ResponseNotification">
+		<xs:annotation>
+			<xs:documentation>ResponseNotification returns a Notification event in response to QueryNotification, using standard Response fields and ReturnCode.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseNotification">
 		<xs:annotation>
-			<xs:documentation>ResponseNotification returns the response to QueryNotification.</xs:documentation>
+			<xs:documentation>ResponseNotification returns a Notification event in response to QueryNotification, using standard Response fields and ReturnCode.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ResponseWithSubscriptionInfo"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="SignalNotification" substitutionGroup="Signal" type="SignalNotification"/>
+	<xs:element name="SignalNotification" substitutionGroup="Signal" type="SignalNotification">
+		<xs:annotation>
+			<xs:documentation>SignalNotification SHOULD be used to send milestone events. Machine events SHOULD be provided in the context of a SignalStatus or SignalResource in order to provide additional context of the event such as counter values and job identifiers and SHOULD NOT be sent in SignalNotification messages.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="SignalNotification">
 		<xs:annotation>
 			<xs:documentation>SignalNotification SHOULD be used to send milestone events. Machine events SHOULD be provided in the context of a SignalStatus or SignalResource in order to provide additional context of the event such as counter values and job identifiers and SHOULD NOT be sent in SignalNotification messages.</xs:documentation>
@@ -16849,7 +16921,11 @@
 			</xs:complexContent>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="CommandPipeControl" substitutionGroup="Command" type="CommandPipeControl"/>
+	<xs:element name="CommandPipeControl" substitutionGroup="Command" type="CommandPipeControl">
+		<xs:annotation>
+			<xs:documentation>CommandPipeControl modulates the flow of resources in a pipe. The pipe operation type is specified in PipeParams Operation. A pipe describes resource consumption that can start as soon as a partial quantity is available, without waiting for the producer to complete the full quantity.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandPipeControl">
 		<xs:annotation>
 			<xs:documentation>CommandPipeControl modulates the flow of resources in a pipe. The pipe operation type is specified in PipeParams Operation. A pipe describes resource consumption that can start as soon as a partial quantity is available, without waiting for the producer to complete the full quantity.</xs:documentation>
@@ -16866,7 +16942,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponsePipeControl" substitutionGroup="Response" type="ResponsePipeControl"/>
+	<xs:element name="ResponsePipeControl" substitutionGroup="Response" type="ResponsePipeControl">
+		<xs:annotation>
+			<xs:documentation>ResponsePipeControl ReturnCode SHALL be 0 if CommandPipeControl has been accepted by the receiver. If not successful, ReturnCode SHALL be set to one of the Return Codes. ReturnCode 0 only specifies that CommandPipeControl has been received and can be processed. Problems that occur during resource processing and lead to interruption of the pipe SHALL be communicated with appropriate CommandPipeControl messages.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponsePipeControl">
 		<xs:annotation>
 			<xs:documentation>ResponsePipeControl ReturnCode SHALL be 0 if CommandPipeControl has been accepted by the receiver. If not successful, ReturnCode SHALL be set to one of the Return Codes. ReturnCode 0 only specifies that CommandPipeControl has been received and can be processed. Problems that occur during resource processing and lead to interruption of the pipe SHALL be communicated with appropriate CommandPipeControl messages.</xs:documentation>
@@ -16875,10 +16955,14 @@
 			<xs:extension base="ResponseWithSubscriptionInfo"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="QueryQueueStatus" substitutionGroup="Query" type="QueryQueueStatus"/>
+	<xs:element name="QueryQueueStatus" substitutionGroup="Query" type="QueryQueueStatus">
+		<xs:annotation>
+			<xs:documentation>QueryQueueStatus requests a description of the current state of a Queue and can include QueueStatusParams to filter which QueueEntry elements are returned.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="QueryQueueStatus">
 		<xs:annotation>
-			<xs:documentation>QueueStatus returns a description of the current state of a Queue. QueryQueueStatus can include QueueStatusParams to filter which QueueEntry elements are returned.</xs:documentation>
+			<xs:documentation>QueryQueueStatus requests a description of the current state of a Queue and can include QueueStatusParams to filter which QueueEntry elements are returned.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Query">
@@ -16912,7 +16996,11 @@
 			<xs:anyAttribute namespace="##other" processContents="lax"/>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="ResponseQueueStatus" substitutionGroup="Response" type="ResponseQueueStatus"/>
+	<xs:element name="ResponseQueueStatus" substitutionGroup="Response" type="ResponseQueueStatus">
+		<xs:annotation>
+			<xs:documentation>ResponseQueueStatus returns the Queue description for the queried queue status.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseQueueStatus">
 		<xs:annotation>
 			<xs:documentation>ResponseQueueStatus returns the Queue description for the queried queue status.</xs:documentation>
@@ -16929,7 +17017,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="SignalQueueStatus" substitutionGroup="Signal" type="SignalQueueStatus"/>
+	<xs:element name="SignalQueueStatus" substitutionGroup="Signal" type="SignalQueueStatus">
+		<xs:annotation>
+			<xs:documentation>SignalQueueStatus sends Queue status updates over a persistent channel.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="SignalQueueStatus">
 		<xs:annotation>
 			<xs:documentation>SignalQueueStatus sends Queue status updates over a persistent channel.</xs:documentation>
@@ -16946,7 +17038,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandRequestQueueEntry" substitutionGroup="Command" type="CommandRequestQueueEntry"/>
+	<xs:element name="CommandRequestQueueEntry" substitutionGroup="Command" type="CommandRequestQueueEntry">
+		<xs:annotation>
+			<xs:documentation>RequestQueueEntry requests a new queue entry from a potential submitting controller when device processing capacity is available.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandRequestQueueEntry">
 		<xs:annotation>
 			<xs:documentation>RequestQueueEntry requests a new queue entry from a potential submitting controller when device processing capacity is available.</xs:documentation>
@@ -16963,16 +17059,24 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseRequestQueueEntry" substitutionGroup="Response" type="ResponseRequestQueueEntry"/>
+	<xs:element name="ResponseRequestQueueEntry" substitutionGroup="Response" type="ResponseRequestQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Response to CommandRequestQueueEntry; this message has no message-specific payload beyond standard Response fields.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseRequestQueueEntry">
 		<xs:annotation>
-			<xs:documentation>The response to this message contains no element that is special for this message.</xs:documentation>
+			<xs:documentation>Response to CommandRequestQueueEntry; this message has no message-specific payload beyond standard Response fields.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ResponseWithSubscriptionInfo"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandResource" substitutionGroup="Command" type="CommandResource"/>
+	<xs:element name="CommandResource" substitutionGroup="Command" type="CommandResource">
+		<xs:annotation>
+			<xs:documentation>The CommandResource message SHALL be used to modify or create global Device databases such as media catalogs or lists of known Machine operators. Note: For modifications of job specific resources see CommandResubmitQueueEntry.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandResource">
 		<xs:annotation>
 			<xs:documentation>The CommandResource message SHALL be used to modify or create global Device databases such as media catalogs or lists of known Machine operators. Note: For modifications of job specific resources see CommandResubmitQueueEntry.</xs:documentation>
@@ -16989,7 +17093,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="QueryResource" substitutionGroup="Query" type="QueryResource"/>
+	<xs:element name="QueryResource" substitutionGroup="Query" type="QueryResource">
+		<xs:annotation>
+			<xs:documentation>The QueryResource message retrieves information about resources and can be made selective by specifying a ResourceQuParams element. QueryResource can be used to retrieve information about either job-specific or global Devices resources.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="QueryResource">
 		<xs:annotation>
 			<xs:documentation>The QueryResource message retrieves information about resources and can be made selective by specifying a ResourceQuParams element. QueryResource can be used to retrieve information about either job-specific or global Devices resources.</xs:documentation>
@@ -17006,7 +17114,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseResource" substitutionGroup="Response" type="ResponseResource"/>
+	<xs:element name="ResponseResource" substitutionGroup="Response" type="ResponseResource">
+		<xs:annotation>
+			<xs:documentation>When responding to QueryResource or CommandResource, ResponseResource returns ResourceInfo containing queried resource information. For QueryResource, one ResourceInfo SHALL be provided for each matching ResourceSet. For CommandResource, exactly one ResourceInfo SHALL be provided and SHALL contain ResourceSet information after modification.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseResource">
 		<xs:annotation>
 			<xs:documentation>When responding to QueryResource or CommandResource, ResponseResource returns ResourceInfo containing queried resource information. For QueryResource, one ResourceInfo SHALL be provided for each matching ResourceSet. For CommandResource, exactly one ResourceInfo SHALL be provided and SHALL contain ResourceSet information after modification.</xs:documentation>
@@ -17023,10 +17135,14 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="SignalResource" substitutionGroup="Signal" type="SignalResource"/>
+	<xs:element name="SignalResource" substitutionGroup="Signal" type="SignalResource">
+		<xs:annotation>
+			<xs:documentation>SignalResource sends ResourceInfo entries containing information about the subscribed resources.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="SignalResource">
 		<xs:annotation>
-			<xs:documentation>SignalResource returns a ResourceInfo that contains the information concerning the subscribed resources.</xs:documentation>
+			<xs:documentation>SignalResource sends ResourceInfo entries containing information about the subscribed resources.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="Signal">
@@ -17050,7 +17166,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandResubmitQueueEntry" substitutionGroup="Command" type="CommandResubmitQueueEntry"/>
+	<xs:element name="CommandResubmitQueueEntry" substitutionGroup="Command" type="CommandResubmitQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Replaces a queue entry without affecting the entry's parameters.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandResubmitQueueEntry">
 		<xs:annotation>
 			<xs:documentation>Replaces a queue entry without affecting the entry's parameters.</xs:documentation>
@@ -17067,16 +17187,24 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseResubmitQueueEntry" substitutionGroup="Response" type="ResponseResubmitQueueEntry"/>
+	<xs:element name="ResponseResubmitQueueEntry" substitutionGroup="Response" type="ResponseResubmitQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Response to CommandResubmitQueueEntry that reports whether replacement of the referenced queue entry was accepted, using standard Response semantics.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseResubmitQueueEntry">
 		<xs:annotation>
-			<xs:documentation>Response message for CommandResubmitQueueEntry.</xs:documentation>
+			<xs:documentation>Response to CommandResubmitQueueEntry that reports whether replacement of the referenced queue entry was accepted, using standard Response semantics.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ResponseWithSubscriptionInfo"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandReturnQueueEntry" substitutionGroup="Command" type="CommandReturnQueueEntry"/>
+	<xs:element name="CommandReturnQueueEntry" substitutionGroup="Command" type="CommandReturnQueueEntry">
+		<xs:annotation>
+			<xs:documentation>ReturnQueueEntry returns an XJDF that had been submitted with SubmitQueueEntry to the controller that originally submitted the XJDF.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandReturnQueueEntry">
 		<xs:annotation>
 			<xs:documentation>ReturnQueueEntry returns an XJDF that had been submitted with SubmitQueueEntry to the controller that originally submitted the XJDF.</xs:documentation>
@@ -17093,16 +17221,24 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseReturnQueueEntry" substitutionGroup="Response" type="ResponseReturnQueueEntry"/>
+	<xs:element name="ResponseReturnQueueEntry" substitutionGroup="Response" type="ResponseReturnQueueEntry">
+		<xs:annotation>
+			<xs:documentation>Response to CommandReturnQueueEntry that reports whether returning the submitted job to the original controller was accepted.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseReturnQueueEntry">
 		<xs:annotation>
-			<xs:documentation>ResponseReturnQueueEntry returns the response to CommandReturnQueueEntry.</xs:documentation>
+			<xs:documentation>Response to CommandReturnQueueEntry that reports whether returning the submitted job to the original controller was accepted.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ResponseWithSubscriptionInfo"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandShutDown" substitutionGroup="Command" type="CommandShutDown"/>
+	<xs:element name="CommandShutDown" substitutionGroup="Command" type="CommandShutDown">
+		<xs:annotation>
+			<xs:documentation>The ShutDown command message shuts down a controller or device.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandShutDown">
 		<xs:annotation>
 			<xs:documentation>The ShutDown command message shuts down a controller or device.</xs:documentation>
@@ -17119,16 +17255,24 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseShutDown" substitutionGroup="Response" type="ResponseShutDown"/>
+	<xs:element name="ResponseShutDown" substitutionGroup="Response" type="ResponseShutDown">
+		<xs:annotation>
+			<xs:documentation>Response to CommandShutDown that reports whether the shutdown request was accepted.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseShutDown">
 		<xs:annotation>
-			<xs:documentation>ResponseShutDown returns the response to CommandShutDown.</xs:documentation>
+			<xs:documentation>Response to CommandShutDown that reports whether the shutdown request was accepted.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ResponseWithSubscriptionInfo"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="QueryStatus" substitutionGroup="Query" type="QueryStatus"/>
+	<xs:element name="QueryStatus" substitutionGroup="Query" type="QueryStatus">
+		<xs:annotation>
+			<xs:documentation>Status queries the general status of a device or controller and the status of associated jobs.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="QueryStatus">
 		<xs:annotation>
 			<xs:documentation>Status queries the general status of a device or controller and the status of associated jobs.</xs:documentation>
@@ -17145,7 +17289,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseStatus" substitutionGroup="Response" type="ResponseStatus"/>
+	<xs:element name="ResponseStatus" substitutionGroup="Response" type="ResponseStatus">
+		<xs:annotation>
+			<xs:documentation>ResponseStatus returns DeviceInfo with job-independent details and, optionally, JobPhase details for job-specific status.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseStatus">
 		<xs:annotation>
 			<xs:documentation>ResponseStatus returns DeviceInfo with job-independent details and, optionally, JobPhase details for job-specific status.</xs:documentation>
@@ -17162,7 +17310,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="SignalStatus" substitutionGroup="Signal" type="SignalStatus"/>
+	<xs:element name="SignalStatus" substitutionGroup="Signal" type="SignalStatus">
+		<xs:annotation>
+			<xs:documentation>SignalStatus sends DeviceInfo status updates over a persistent channel.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="SignalStatus">
 		<xs:annotation>
 			<xs:documentation>SignalStatus sends DeviceInfo status updates over a persistent channel.</xs:documentation>
@@ -17185,7 +17337,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandStopPersistentChannel" substitutionGroup="Command" type="CommandStopPersistentChannel"/>
+	<xs:element name="CommandStopPersistentChannel" substitutionGroup="Command" type="CommandStopPersistentChannel">
+		<xs:annotation>
+			<xs:documentation>StopPersistentChannel unregisters a listening controller from a persistent channel. No further signal messages are sent to that controller after this command.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandStopPersistentChannel">
 		<xs:annotation>
 			<xs:documentation>StopPersistentChannel unregisters a listening controller from a persistent channel. No further signal messages are sent to that controller after this command.</xs:documentation>
@@ -17202,7 +17358,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseStopPersistentChannel" substitutionGroup="Response" type="ResponseStopPersistentChannel"/>
+	<xs:element name="ResponseStopPersistentChannel" substitutionGroup="Response" type="ResponseStopPersistentChannel">
+		<xs:annotation>
+			<xs:documentation>ResponseStopPersistentChannel returns SubscriptionInfo entries for each persistent channel that was removed.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseStopPersistentChannel">
 		<xs:annotation>
 			<xs:documentation>ResponseStopPersistentChannel returns SubscriptionInfo entries for each persistent channel that was removed.</xs:documentation>
@@ -17219,7 +17379,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandSubmitQueueEntry" substitutionGroup="Command" type="CommandSubmitQueueEntry"/>
+	<xs:element name="CommandSubmitQueueEntry" substitutionGroup="Command" type="CommandSubmitQueueEntry">
+		<xs:annotation>
+			<xs:documentation>SubmitQueueEntry submits a QueueEntry to a device queue for execution.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandSubmitQueueEntry">
 		<xs:annotation>
 			<xs:documentation>SubmitQueueEntry submits a QueueEntry to a device queue for execution.</xs:documentation>
@@ -17236,7 +17400,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseSubmitQueueEntry" substitutionGroup="Response" type="ResponseSubmitQueueEntry"/>
+	<xs:element name="ResponseSubmitQueueEntry" substitutionGroup="Response" type="ResponseSubmitQueueEntry">
+		<xs:annotation>
+			<xs:documentation>ResponseSubmitQueueEntry returns the queue entry of the submitted job when submission succeeds and omits QueueEntry when submission is rejected.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseSubmitQueueEntry">
 		<xs:annotation>
 			<xs:documentation>ResponseSubmitQueueEntry returns the queue entry of the submitted job when submission succeeds and omits QueueEntry when submission is rejected.</xs:documentation>
@@ -17253,7 +17421,11 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="CommandWakeUp" substitutionGroup="Command" type="CommandWakeUp"/>
+	<xs:element name="CommandWakeUp" substitutionGroup="Command" type="CommandWakeUp">
+		<xs:annotation>
+			<xs:documentation>WakeUp activates a controller or device that has been in standby mode.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="CommandWakeUp">
 		<xs:annotation>
 			<xs:documentation>WakeUp activates a controller or device that has been in standby mode.</xs:documentation>
@@ -17262,10 +17434,14 @@
 			<xs:extension base="Command"/>
 		</xs:complexContent>
 	</xs:complexType>
-	<xs:element name="ResponseWakeUp" substitutionGroup="Response" type="ResponseWakeUp"/>
+	<xs:element name="ResponseWakeUp" substitutionGroup="Response" type="ResponseWakeUp">
+		<xs:annotation>
+			<xs:documentation>Response to CommandWakeUp that reports whether the wake-up request was accepted.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<xs:complexType name="ResponseWakeUp">
 		<xs:annotation>
-			<xs:documentation>ResponseWakeUp returns the response to CommandWakeUp.</xs:documentation>
+			<xs:documentation>Response to CommandWakeUp that reports whether the wake-up request was accepted.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ResponseWithSubscriptionInfo"/>
