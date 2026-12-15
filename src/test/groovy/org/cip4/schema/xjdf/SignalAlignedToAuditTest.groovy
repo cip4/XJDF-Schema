@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.w3c.dom.Node
 
 import static org.cip4.schema.xjdf.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SignalAlignedToAuditTest {
@@ -46,17 +47,40 @@ class SignalAlignedToAuditTest {
         Collection<Node> signalResourceProperties = removeSignalOnlyAttributes(
             xsdReader.complexTypeProperties("SignalStatus")
         );
+        signalResourceProperties = removeAttributes(
+            signalResourceProperties,
+            Arrays.asList("ReplaceAfter", "ReplaceBefore")
+        );
         Collection<Node> auditResourceProperties = xsdReader.complexTypeProperties("AuditStatus");
 
         assertTrue(signalResourceProperties.size() > 0);
         assertNodeCollectionEquals(signalResourceProperties, auditResourceProperties);
     }
 
+    @Test
+    void signalStatusReplaceAttributesArePresentAndDateTime() throws Exception {
+        List<Node> replaceAfterAttributes = xsdReader.evaluateNodeList(
+            "//xs:complexType[@name='SignalStatus']//xs:attribute[@name='ReplaceAfter']"
+        );
+        List<Node> replaceBeforeAttributes = xsdReader.evaluateNodeList(
+            "//xs:complexType[@name='SignalStatus']//xs:attribute[@name='ReplaceBefore']"
+        );
+
+        assertEquals(1, replaceAfterAttributes.size());
+        assertEquals(1, replaceBeforeAttributes.size());
+        assertEquals("xs:dateTime", replaceAfterAttributes.get(0).getAttributes().getNamedItem("type").getNodeValue());
+        assertEquals("xs:dateTime", replaceBeforeAttributes.get(0).getAttributes().getNamedItem("type").getNodeValue());
+    }
+
     private Collection<Node> removeSignalOnlyAttributes(Collection<Node> nodes) {
+        return removeAttributes(nodes, signalOnlyAttributes);
+    }
+
+    private Collection<Node> removeAttributes(Collection<Node> nodes, Collection<String> attributeNames) {
         for (Iterator<Node> iterator = nodes.iterator(); iterator.hasNext(); ) {
             Node node = iterator.next();
             if (node.getLocalName().equals("attribute") &&
-                signalOnlyAttributes.contains(node.getAttributes().getNamedItem("name").getNodeValue())) {
+                attributeNames.contains(node.getAttributes().getNamedItem("name").getNodeValue())) {
                 iterator.remove();
             }
         }
