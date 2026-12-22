@@ -7698,15 +7698,6 @@
 			<xs:anyAttribute namespace="##other" processContents="lax"/>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="IntentResource" substitutionGroup="ProductIntent" type="IntentResource"/>
-	<xs:complexType name="IntentResource">
-		<xs:annotation>
-			<xs:documentation>Extends ProductIntent; additional properties: none</xs:documentation>
-		</xs:annotation>
-		<xs:complexContent>
-			<xs:extension base="ProductIntent"/>
-		</xs:complexContent>
-	</xs:complexType>
 	<xs:element name="LaminatingIntent" substitutionGroup="ProductIntent" type="LaminatingIntent"/>
 	<xs:complexType name="LaminatingIntent">
 		<xs:annotation>
