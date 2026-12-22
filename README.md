@@ -4,6 +4,9 @@ All XJDF Schema Versions are available at https://schema.cip4.org
 
 
 ## Development Notes
+### Build Requirements
+Use JDK 25 to run tests and sample validation tasks.
+
 ### Release a new Version
 A new XJDF Schema version can be created and published by the creation of a new branch "release/JDF_2.x".
 

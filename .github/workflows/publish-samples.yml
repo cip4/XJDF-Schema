@@ -13,7 +13,7 @@ jobs:
         uses: tibdex/github-app-token@v2
         with:
           app_id: ${{ secrets.CIP4_GITHUB_ACTIONS_APP_ID }}
-          private_key: ${{ secrets.CIP4_GITHUB_ACTIONS_APP_KEY }} 
+          private_key: ${{ secrets.CIP4_GITHUB_ACTIONS_APP_KEY }}
 
       - name: Check out 'XJDF Schema'...
         uses: actions/checkout@v6
@@ -38,22 +38,22 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
-          java-version: 21
+          java-version: 25
           cache: 'gradle'
 
       - name: Generate XJDF Samples
         run: ./gradlew.bat --include-build ../cip4-sample-builder clean buildSamples --no-daemon
         working-directory: ./schema
 
-      - name: Replace XJDF Samples in Specification 
+      - name: Replace XJDF Samples in Specification
         run: |
           rm -r -fo spec\FrameMaker\Examples\xjdf
           move schema\build\generated-samples spec\FrameMaker\Examples\xjdf
-          
+
       - name: Add Version Details
         run: echo build $env:GITHUB_RUN_NUMBER > version.txt
         working-directory: ./spec/FrameMaker/Examples/xjdf
-          
+
       - name: Push changes
         run: |
           git config --global user.email "infrastructure@cip4.org"
@@ -62,4 +62,4 @@ jobs:
           git commit -m "Update XJDF Samples"
           git push
         working-directory: ./spec
-        
+

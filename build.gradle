@@ -16,6 +16,12 @@ plugins {
     id 'groovy'
 }
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
 configurations.configureEach {
     resolutionStrategy {
         cacheDynamicVersionsFor 30, 'seconds'
