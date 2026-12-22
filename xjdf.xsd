@@ -6144,62 +6144,63 @@
 			<xs:anyAttribute namespace="##other" processContents="lax"/>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="ProofItem" type="ProofItem"/>
-	<xs:complexType name="ProofItem">
-		<xs:annotation>
-			<xs:documentation>Specifies the details of the proofs that are needed. If no ProofItem exists in a ContentCheckIntent, no customer proofs SHALL be provided.</xs:documentation>
-		</xs:annotation>
-		<xs:sequence>
-			<xs:element maxOccurs="1" minOccurs="0" ref="FileSpec">
+	<xs:element name="ProofItem">
+		<xs:complexType>
+			<xs:annotation>
+				<xs:documentation>Specifies the details of the proofs that are needed. If no ProofItem exists in a ContentCheckIntent, no customer proofs SHALL be provided.</xs:documentation>
+			</xs:annotation>
+			<xs:sequence>
+				<xs:element maxOccurs="1" minOccurs="0" ref="FileSpec">
+					<xs:annotation>
+						<xs:documentation>Identifies a remote target for proof output in a remote proofing environment. This can be either a soft or hard proofing target. The file to be displayed or output SHALL be sent to FileSpec.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute name="Amount" type="xs:int" use="optional">
 				<xs:annotation>
-					<xs:documentation>Identifies a remote target for proof output in a remote proofing environment. This can be either a soft or hard proofing target. The file to be displayed or output SHALL be sent to FileSpec.</xs:documentation>
+					<xs:documentation>Specifies the total number of copies of this proof that are needed.</xs:documentation>
 				</xs:annotation>
-			</xs:element>
-		</xs:sequence>
-		<xs:attribute name="Amount" type="xs:int" use="optional">
-			<xs:annotation>
-				<xs:documentation>Specifies the total number of copies of this proof that are needed.</xs:documentation>
-			</xs:annotation>
-		</xs:attribute>
-		<xs:attribute name="ColorType" use="optional">
-			<xs:annotation>
-				<xs:documentation>Color quality of the proof. Monochrome is a generic single-color printing condition. BasicColor indicates color does not match precisely and implies no color matching system. MatchedColor indicates color is matched to press output using a color matching system.</xs:documentation>
-			</xs:annotation>
-			<xs:simpleType>
-				<xs:restriction base="xs:NMTOKEN">
-					<xs:enumeration value="Monochrome"/>
-					<xs:enumeration value="BasicColor"/>
-					<xs:enumeration value="MatchedColor"/>
-				</xs:restriction>
-			</xs:simpleType>
-		</xs:attribute>
-		<xs:attribute name="Contract" type="xs:boolean" use="optional">
-			<xs:annotation>
-				<xs:documentation>Requires proof to be a legally binding, accurate representation of the image to be printed (i.e., color quality requirements have been met when the printed piece acceptably matches the proof).</xs:documentation>
-			</xs:annotation>
-		</xs:attribute>
-		<xs:attribute name="HalfTone" type="xs:boolean" use="optional">
-			<xs:annotation>
-				<xs:documentation>If the HalfTone attribute=true, the proof SHALL emulate halftone screens.</xs:documentation>
-			</xs:annotation>
-		</xs:attribute>
-		<xs:attribute name="ID" type="xs:ID" use="optional">
-			<xs:annotation>
-				<xs:documentation>Identifier of the ProofItem. This field SHALL be specified if delivery of a proof is specified in DeliveryParams.</xs:documentation>
-			</xs:annotation>
-		</xs:attribute>
-		<xs:attribute name="PageIndex" type="IntegerRange" use="optional">
-			<xs:annotation>
-				<xs:documentation>Index of pages that SHALL be proofed in reader order. If the PageIndex attribute is not specified, then all pages SHALL be proofed.</xs:documentation>
-			</xs:annotation>
-		</xs:attribute>
-		<xs:attribute name="ProofTarget" type="URL" use="optional">
-			<xs:annotation>
-				<xs:documentation>Identifies a remote target for proof output in a remote proofing environment. This can be either a soft or hard proofing target. The file to be displayed or output SHALL be sent to the URL specified in ProofTarget. Deprecation note: Use FileSpec.</xs:documentation>
-			</xs:annotation>
-		</xs:attribute>
-		<xs:anyAttribute namespace="##other" processContents="lax"/>
-	</xs:complexType>
+			</xs:attribute>
+			<xs:attribute name="ColorType" use="optional">
+				<xs:annotation>
+					<xs:documentation>Color quality of the proof. Monochrome is a generic single-color printing condition. BasicColor indicates color does not match precisely and implies no color matching system. MatchedColor indicates color is matched to press output using a color matching system.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:NMTOKEN">
+						<xs:enumeration value="Monochrome"/>
+						<xs:enumeration value="BasicColor"/>
+						<xs:enumeration value="MatchedColor"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="Contract" type="xs:boolean" use="optional">
+				<xs:annotation>
+					<xs:documentation>Requires proof to be a legally binding, accurate representation of the image to be printed (i.e., color quality requirements have been met when the printed piece acceptably matches the proof).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="HalfTone" type="xs:boolean" use="optional">
+				<xs:annotation>
+					<xs:documentation>If the HalfTone attribute=true, the proof SHALL emulate halftone screens.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="ID" type="xs:ID" use="optional">
+				<xs:annotation>
+					<xs:documentation>Identifier of the ProofItem. This field SHALL be specified if delivery of a proof is specified in DeliveryParams.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="PageIndex" type="IntegerRange" use="optional">
+				<xs:annotation>
+					<xs:documentation>Index of pages that SHALL be proofed in reader order. If the PageIndex attribute is not specified, then all pages SHALL be proofed.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="ProofTarget" type="URL" use="optional">
+				<xs:annotation>
+					<xs:documentation>Identifies a remote target for proof output in a remote proofing environment. This can be either a soft or hard proofing target. The file to be displayed or output SHALL be sent to the URL specified in ProofTarget. Deprecation note: Use FileSpec.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:anyAttribute namespace="##other" processContents="lax"/>
+		</xs:complexType>
+	</xs:element>
 	<xs:element name="RefAnchor">
 		<xs:complexType>
 			<xs:annotation>
